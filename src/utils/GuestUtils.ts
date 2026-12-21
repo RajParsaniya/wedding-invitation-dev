@@ -1,12 +1,11 @@
-import { GUEST_NAME_MAX_LENGTH, GUEST_QUERY_KEY } from "../constants";
+import { GUEST_NAME_MAX_LENGTH } from "../constants";
 import { Base64Utils } from "./Base64Utils";
 
 export class GuestUtils {
 	private constructor() {}
 
 	public static fromLocation(): string | undefined {
-		const value: string = (new URLSearchParams(window.location.search).get(GUEST_QUERY_KEY) ?? "").replace(/ /g, "+");
-		return GuestUtils.parse(value);
+		return GuestUtils.parse(window.location.hash.slice(1));
 	}
 
 	public static parse(value: string): string | undefined {

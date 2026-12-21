@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GuestUtils } from "../utils";
 
 interface IGuestExports {
@@ -6,7 +6,13 @@ interface IGuestExports {
 }
 
 export const useGuest = (): IGuestExports => {
-	const [guest] = useState<string | undefined>(() => GuestUtils.fromLocation());
+	const [guest, setGuest] = useState<string | undefined>(() => GuestUtils.fromLocation());
+
+	useEffect(() => {
+		const onHashChange = (): void => setGuest(GuestUtils.fromLocation());
+		window.addEventListener("hashchange", onHashChange);
+		return () => window.removeEventListener("hashchange", onHashChange);
+	}, []);
 
 	return { guest };
 };

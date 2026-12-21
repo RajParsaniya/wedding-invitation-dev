@@ -1,4 +1,4 @@
-export const WORKSPACE_TITLE: string = "raj-weds-ruchita — wedding.code-workspace";
+export const WORKSPACE_TITLE: string = "Raj & Ruchita — Wedding Workspace";
 export const BREADCRUMB_TEXT: string = "wedding › main";
 export const FOOTER_TEXT: string = "Design By Raj Parsaniya";
 export const TERMINAL_LABEL: string = "Terminal";
@@ -88,5 +88,4 @@ export const EXPLORER_TITLE: string = "EXPLORER";
 export const EXPLORER_ROOT: string = "▾ WEDDING";
 export const EXPLORER_BRANCH: string = "⎇ main";
 
-export const GUEST_QUERY_KEY: string = "to";
 export const GUEST_NAME_MAX_LENGTH: number = 60;
