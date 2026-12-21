@@ -1,21 +1,42 @@
-import { motion } from "motion/react";
-import { useState } from "react";
-import { PIPELINE_LABEL, PIPELINE_NAME, SCHEDULE_HINT, STAGE_ETA_TEXT } from "../constants";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { PIPELINE_LABEL, PIPELINE_NAME, SCHEDULE_HINT, STAGE_ETA_TEXT, TOUR_PIPELINE_STEP, TOUR_PIPELINE_TAIL } from "../constants";
 import { usePipeline } from "../hooks";
-import { item, slowStagger, SPRING, timeline } from "../theme";
+import { item, slowStagger, SPRING } from "../theme";
 import type { WeddingEvent, WeddingEvents } from "../type";
-import { DateUtils, StringUtils } from "../utils";
+import { DateUtils, ScrollUtils, StringUtils } from "../utils";
 import { StageCard } from ".";
 
 interface IScheduleProps {
 	events: WeddingEvents;
 	now: number;
 	autoRun: boolean;
+	onAutoComplete: () => void;
 }
 
 export const Schedule = (props: IScheduleProps): React.JSX.Element => {
 	const [open, setOpen] = useState<number | undefined>(undefined);
-	const { statuses, passed, isDemo, isBusy, progressText, buttonText, onClickRun } = usePipeline(props.now, props.autoRun);
+	const { statuses, passed, startedAt, isDemo, isBusy, progressText, buttonText, onClickRun } = usePipeline(props.now, props.autoRun);
+
+	const listRef = useRef<HTMLUListElement>(null);
+	const isReduced: boolean | null = useReducedMotion();
+
+	useEffect(() => {
+		const main = listRef.current?.closest("main");
+		if (!props.autoRun || isReduced || !main || startedAt === undefined) return;
+		return ScrollUtils.animate(main, startedAt, TOUR_PIPELINE_STEP * props.events.length);
+	}, [props.autoRun, isReduced, startedAt, props.events.length]);
+
+	useEffect(() => {
+		if (!props.autoRun || !isReduced || !isBusy) return;
+		listRef.current?.querySelectorAll("li")[passed]?.scrollIntoView({ behavior: "auto", block: "nearest", inline: "nearest" });
+	}, [props.autoRun, isReduced, isBusy, passed]);
+
+	useEffect(() => {
+		if (!props.autoRun || !isDemo || isBusy) return;
+		const timer = window.setTimeout(props.onAutoComplete, TOUR_PIPELINE_TAIL);
+		return () => clearTimeout(timer);
+	}, [props.autoRun, isDemo, isBusy, props.onAutoComplete]);
 
 	const getEta = (event: WeddingEvent): string => {
 		const remaining: number = DateUtils.toTime(event.timestamp) - props.now;
@@ -39,8 +60,7 @@ export const Schedule = (props: IScheduleProps): React.JSX.Element => {
 				</div>
 				<span id="pgt">{progressText}</span>
 			</motion.div>
-			<motion.ul className="pl" variants={slowStagger}>
-				<motion.span className="pline" variants={timeline} />
+			<motion.ul ref={listRef} className="pl" variants={slowStagger}>
 				{props.events.map((event, index) => (
 					<StageCard
 						key={event.id}

@@ -4,5 +4,6 @@ export * from "./GuestUtils";
 export * from "./JsonUtils";
 export * from "./LayoutUtils";
 export * from "./MapUtils";
+export * from "./ScrollUtils";
 export * from "./SourceUtils";
 export * from "./StringUtils";

@@ -35,11 +35,6 @@ export const fade: Variants = {
 	show: { opacity: 1, transition: { duration: 0.4 } },
 };
 
-export const timeline: Variants = {
-	hidden: { scaleY: 0 },
-	show: { scaleY: 1, transition: { duration: 1.2, ease: "easeOut" } },
-};
-
 export const pane: Variants = {
 	enter: (slide: ESlide) => ({ opacity: 0, x: slide === ESlide.FORWARD ? 48 : -48, scale: 0.98 }),
 	center: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", stiffness: 280, damping: 30 } },

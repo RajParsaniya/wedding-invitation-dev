@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
 	STAGE_DEMO_STEP,
+	TOUR_PIPELINE_DELAY,
+	TOUR_PIPELINE_STEP,
 	STAGES_PASSED_TEXT,
 	ALL_PASSED_TEXT,
 	WEDDING_DAY_PASSED_LIMIT,
@@ -16,6 +18,7 @@ import { DateUtils, StringUtils } from "../utils";
 interface IPipelineExports {
 	statuses: Array<EStageStatus>;
 	passed: number;
+	startedAt?: number;
 	isDemo: boolean;
 	isBusy: boolean;
 	progressText: string;
@@ -30,29 +33,35 @@ export const usePipeline = (now: number, autoRun: boolean): IPipelineExports => 
 
 	useEffect(() => () => clearTimeout(timer.current), []);
 
+	const runPipeline = useCallback((delay: number): void => {
+		if (pipeline) return;
+		const startedAt: number = performance.now();
+		setPipeline({ startedAt, finished: 0, isDone: false });
+		const step = (): void => {
+			const finished: number = Math.min(events.length, Math.floor((performance.now() - startedAt) / delay));
+			const isDone: boolean = finished >= events.length;
+			setPipeline({ startedAt, finished, isDone });
+			if (!isDone) timer.current = window.setTimeout(step, Math.max(1, startedAt + (finished + 1) * delay - performance.now()));
+		};
+		timer.current = window.setTimeout(step, delay);
+	}, [pipeline]);
+
 	const onClickRun = useCallback((): void => {
 		if (pipeline?.isDone) {
 			setPipeline(undefined);
 			return;
 		}
-		if (pipeline) return;
-		let finished: number = 0;
-		setPipeline({ finished, isDone: false });
-		const step = (): void => {
-			finished++;
-			const isDone: boolean = finished >= events.length;
-			setPipeline({ finished, isDone });
-			if (!isDone) timer.current = window.setTimeout(step, STAGE_DEMO_STEP);
-		};
-		timer.current = window.setTimeout(step, STAGE_DEMO_STEP);
-	}, [pipeline]);
+		runPipeline(STAGE_DEMO_STEP);
+	}, [pipeline, runPipeline]);
 
 	useEffect(() => {
-		if (autoRun && !isStarted.current) {
+		if (!autoRun || isStarted.current || pipeline) return;
+		const start = window.setTimeout(() => {
 			isStarted.current = true;
-			onClickRun();
-		}
-	}, [autoRun, onClickRun]);
+			runPipeline(TOUR_PIPELINE_STEP);
+		}, TOUR_PIPELINE_DELAY);
+		return () => clearTimeout(start);
+	}, [autoRun, pipeline, runPipeline]);
 
 	const statuses: Array<EStageStatus> = events.map((event, index) => {
 		if (pipeline) {
@@ -72,5 +81,5 @@ export const usePipeline = (now: number, autoRun: boolean): IPipelineExports => 
 		: StringUtils.replace(STAGES_PASSED_TEXT, String(passed), total);
 	const buttonText: string = !pipeline ? RUN_PIPELINE_BUTTON : pipeline.isDone ? RESET_PIPELINE_BUTTON : RUNNING_PIPELINE_BUTTON;
 
-	return { statuses, passed, isDemo: pipeline !== undefined, isBusy: pipeline !== undefined && !pipeline.isDone, progressText, buttonText, onClickRun };
+	return { statuses, passed, startedAt: pipeline?.startedAt, isDemo: pipeline !== undefined, isBusy: pipeline !== undefined && !pipeline.isDone, progressText, buttonText, onClickRun };
 };

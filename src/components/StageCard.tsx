@@ -1,9 +1,7 @@
 import { motion } from "motion/react";
-import { STAGE_LOG_TEXT } from "../constants";
 import { EStageStatus } from "../enums";
 import { fromLeft, SPRING } from "../theme";
 import type { WeddingEvent } from "../type";
-import { StringUtils } from "../utils";
 import { StageLog } from ".";
 
 interface IStageCardProps {
@@ -18,7 +16,6 @@ interface IStageCardProps {
 export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 	const chip: string = props.status === EStageStatus.PASSED ? "ok" : props.status === EStageStatus.RUNNING ? "r" : "q";
 	const icon: string = props.status === EStageStatus.PASSED ? "✔" : props.status === EStageStatus.RUNNING ? "◉" : "●";
-	const log: string = StringUtils.replace(STAGE_LOG_TEXT, props.event.id, props.event.date, props.event.tithi, props.event.time, props.status);
 
 	return (
 		<motion.li className="st" variants={fromLeft}>
@@ -36,7 +33,7 @@ export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 				{props.event.icon}
 			</motion.span>
 			<motion.div
-				className="card"
+				className={`card${props.isOpen ? " is-open" : ""}`}
 				role="button"
 				tabIndex={0}
 				aria-expanded={props.isOpen}
@@ -72,7 +69,7 @@ export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 						▾
 					</motion.span>
 				</div>
-				<StageLog text={log} isOpen={props.isOpen} />
+				<StageLog event={props.event} stageNumber={props.index + 1} status={props.status} isOpen={props.isOpen} />
 			</motion.div>
 		</motion.li>
 	);
