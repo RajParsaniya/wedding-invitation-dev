@@ -1,4 +1,4 @@
-export const WORKSPACE_TITLE: string = "raj-weds-ruchita — wedding.code-workspace";
+export const WORKSPACE_TITLE: string = "Raj & Ruchita — Wedding Workspace";
 export const BREADCRUMB_TEXT: string = "wedding › main";
 export const FOOTER_TEXT: string = "Design By Raj Parsaniya";
 export const TERMINAL_LABEL: string = "Terminal";
@@ -20,10 +20,10 @@ export const TOUR_TEXT: string = "▶ ઓટો ટૂર ચાલુ છે ·
 export const README_HINT: string = "↓ ફાઇલો ખોલવા ઉપરના ટૅબ્સ દબાવો · </> Source થી કોડ જુઓ";
 export const SCHEDULE_HINT: string = "કાર્ડ દબાવો → logs જુઓ · ▶ દબાવો → pipeline ચલાવો";
 export const PIPELINE_LABEL: string = "pipeline:";
-export const PIPELINE_NAME: string = "wedding_2027";
+export const PIPELINE_NAME: string = "Wedding_2027";
 export const STAGES_PASSED_TEXT: string = "{0}/{1} stages passed";
 export const ALL_PASSED_TEXT: string = "{0}/{1} passed · બધા કાર્યક્રમ સફળ ✓";
-export const STAGE_LOG_TEXT: string = "$ ./run {0}\n  date   : {1}\n  tithi  : {2}\n  time   : {3}\n  status : {4}\n  exit   : 0";
+export const STAGE_LOG_COMMAND: string = "$ ./run Stage_{0}";
 export const STAGE_ETA_TEXT: string = "T-{0}d {1}h";
 export const TERMINAL_COUNTDOWN_TEXT: string = "T-minus {0}d {1}:{2}:{3}";
 export const UPTIME_COMMAND: string = "./uptime --until wedding";
@@ -56,9 +56,11 @@ export const TALL_SCREEN_HEIGHT: number = 1200;
 
 export const TOUR_START_DELAY: number = 1400;
 export const TOUR_PIPELINE_DELAY: number = 1600;
+export const TOUR_PIPELINE_STEP: number = 1400;
+export const TOUR_PIPELINE_TAIL: number = 1900;
 export const TOUR_SCROLL_DELAY: number = 1300;
 export const TOUR_SCROLL_TAIL: number = 2300;
-export const TOUR_DWELL: Array<number> = [6500, 12000, 10500, 7000, 13000, 0];
+export const TOUR_DWELL: Array<number> = [6500, 12000, 0, 7000, 13000, 0];
 
 export const STAGE_DEMO_STEP: number = 750;
 export const FIREWORKS_COOLDOWN: number = 500;
@@ -88,5 +90,4 @@ export const EXPLORER_TITLE: string = "EXPLORER";
 export const EXPLORER_ROOT: string = "▾ WEDDING";
 export const EXPLORER_BRANCH: string = "⎇ main";
 
-export const GUEST_QUERY_KEY: string = "to";
 export const GUEST_NAME_MAX_LENGTH: number = 60;

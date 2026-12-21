@@ -1,19 +1,24 @@
 import { type RefObject, useCallback, useEffect, useState } from "react";
-import { TOUR_DWELL, TOUR_PIPELINE_DELAY, TOUR_SCROLL_DELAY, TOUR_SCROLL_TAIL, TOUR_START_DELAY } from "../constants";
+import { TOUR_DWELL, TOUR_SCROLL_DELAY, TOUR_SCROLL_TAIL, TOUR_START_DELAY } from "../constants";
 import { ETab, ETour } from "../enums";
 import { tabs } from "../static";
+import { ScrollUtils } from "../utils";
 
 interface ITourExports {
 	tour: ETour;
 	isAutoRun: boolean;
 	onStop: () => void;
+	onScheduleComplete: () => void;
 }
 
 export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTMLElement | null>, goTo: (index: number) => void): ITourExports => {
 	const [tour, setTour] = useState<ETour>(ETour.IDLE);
-	const [isAutoRun, setIsAutoRun] = useState<boolean>(false);
+	const isAutoRun: boolean = tour === ETour.RUNNING && tabs[index].id === ETab.SCHEDULE;
 
 	const onStop = useCallback((): void => setTour(ETour.STOPPED), []);
+	const onScheduleComplete = useCallback((): void => {
+		if (isAutoRun) goTo(index + 1);
+	}, [isAutoRun, goTo, index]);
 
 	useEffect(() => {
 		if (!isBooted) return;
@@ -23,34 +28,21 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 
 	useEffect(() => {
 		const main: HTMLElement | null = mainRef.current;
-		if (tour !== ETour.RUNNING || !main) return;
+		if (tour !== ETour.RUNNING || !main || isAutoRun) return;
 		const dwell: number = TOUR_DWELL[index];
 		if (!dwell) {
 			const stop = setTimeout(() => setTour(ETour.STOPPED), 0);
 			return () => clearTimeout(stop);
 		}
 		const next = setTimeout(() => goTo(index + 1), dwell);
-		const pipeline = tabs[index].id === ETab.SCHEDULE ? setTimeout(() => setIsAutoRun(true), TOUR_PIPELINE_DELAY) : undefined;
 
-		const start: number = performance.now() + TOUR_SCROLL_DELAY;
-		const duration: number = dwell - TOUR_SCROLL_TAIL;
-		let frame: number = 0;
-		const scroll = (time: number): void => {
-			const max: number = main.scrollHeight - main.clientHeight;
-			if (max > 30) {
-				const k: number = Math.min(1, Math.max(0, (time - start) / duration));
-				main.scrollTop = max * k * k * (3 - 2 * k);
-			}
-			if (time < start + duration) frame = requestAnimationFrame(scroll);
-		};
-		frame = requestAnimationFrame(scroll);
+		const stopScroll = ScrollUtils.animate(main, performance.now() + TOUR_SCROLL_DELAY, dwell - TOUR_SCROLL_TAIL);
 
 		return () => {
 			clearTimeout(next);
-			clearTimeout(pipeline);
-			cancelAnimationFrame(frame);
+			stopScroll();
 		};
-	}, [tour, index, goTo, mainRef]);
+	}, [tour, index, goTo, mainRef, isAutoRun]);
 
-	return { tour, isAutoRun, onStop };
+	return { tour, isAutoRun, onStop, onScheduleComplete };
 };

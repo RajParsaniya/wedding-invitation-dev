@@ -21,6 +21,7 @@ export const App = (): React.JSX.Element => {
 		guest,
 		onOpen,
 		onStop,
+		onScheduleComplete,
 		onClickTab,
 		onClickNext,
 		onClickMode,
@@ -61,6 +62,7 @@ export const App = (): React.JSX.Element => {
 										now={now}
 										countdown={countdown}
 										isAutoRun={isAutoRun}
+										onScheduleComplete={onScheduleComplete}
 										guest={guest}
 										onClickNext={onClickNext}
 									/>

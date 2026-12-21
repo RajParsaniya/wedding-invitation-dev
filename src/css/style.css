@@ -796,10 +796,14 @@ main {
 
 .st .card {
 	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: border-color 0.18s ease;
 }
 
-.st .card:hover {
-	border-color: var(--ac);
+@media (hover: hover) and (pointer: fine) {
+	.st .card:hover {
+		border-color: var(--ac);
+	}
 }
 
 .st .card:focus-visible {
@@ -845,19 +849,91 @@ main {
 	overflow: hidden;
 }
 
-.log pre {
+.log-panel {
 	margin-top: 0.625rem;
-	padding: 0.625rem 0.75rem;
+	border: 1px solid var(--bd);
 	border-radius: 0.5rem;
 	background: var(--bg);
-	border: 1px solid var(--bd);
-	font:
-		0.75rem/1.6 ui-monospace,
-		monospace;
-	color: var(--n);
 	text-align: left;
-	white-space: pre-wrap;
-	min-height: 2em;
+	transform-origin: top center;
+	overflow: hidden;
+}
+
+.st .card.is-open {
+	border-color: var(--ac);
+}
+
+.log-command {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25rem 0.75rem;
+	padding: 0.6rem 0.75rem;
+	background: var(--tb);
+	border-bottom: 1px solid var(--bd);
+	font: 0.8125rem/1.5 ui-monospace, monospace;
+	color: var(--n);
+	overflow-wrap: anywhere;
+}
+
+.log-prompt {
+	display: grid;
+	min-width: 0;
+}
+
+.log-prompt span {
+	grid-area: 1 / 1;
+	min-width: 0;
+}
+
+.log-command-size {
+	visibility: hidden;
+}
+
+.log-details {
+	padding: 0.75rem;
+	display: grid;
+	gap: 0.45rem;
+	align-content: center;
+	min-width: 0;
+}
+
+.log-detail {
+	display: grid;
+	grid-template-columns: 3.25rem minmax(0, 1fr);
+	gap: 0.5rem;
+	align-items: baseline;
+	font-size: 0.8125rem;
+}
+
+.log-detail dt {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.125rem;
+	color: var(--mu);
+}
+
+.log-detail dt::after {
+	content: ":";
+}
+
+.log-detail dd {
+	color: var(--tx);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.log-exit {
+	margin-left: auto;
+	color: var(--mu);
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.log-exit.ok {
+	color: var(--n);
+	font-weight: 700;
 }
 
 #root {
@@ -911,16 +987,6 @@ main {
 	background: var(--ac);
 }
 
-.pline {
-	position: absolute;
-	left: 1.1875rem;
-	top: 0.875rem;
-	bottom: 0.875rem;
-	width: 2px;
-	background: linear-gradient(var(--st), var(--kw), var(--s));
-	transform-origin: top;
-}
-
 .scroll {
 	height: 2px;
 	background: linear-gradient(90deg, var(--st), var(--kw), var(--s));
@@ -949,6 +1015,10 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.st .card {
+		transition: none;
+	}
+
 	.cur,
 	.chip.r {
 		animation: none;
@@ -1443,9 +1513,6 @@ html {
 
 .guest-name {
 	display: inline-block;
-	margin-left: 0.4rem;
-	padding: 0 0.4rem;
-	border-bottom: 2px dotted var(--kw);
 	color: var(--tx);
 	font-weight: 800;
 	word-break: break-word;
