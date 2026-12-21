@@ -16,7 +16,6 @@ export class MapUtils {
 		return StringUtils.replace(APPLE_DIRECTIONS_URL, encodeURIComponent(query));
 	}
 
-	/** Apple Maps on iPhone / iPad, Google Maps everywhere else (opens the app on Android) */
 	public static directions(query: string): string {
 		return MapUtils.isApple() ? MapUtils.apple(query) : MapUtils.google(query);
 	}

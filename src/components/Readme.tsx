@@ -24,7 +24,6 @@ interface IReadmeProps {
 	countdown: Countdown;
 }
 
-/** One countdown box, the digits flip every time the value changes */
 const CountdownBox = (props: { value: number; label: string }): React.JSX.Element => {
 	const text: string = StringUtils.toGujaratiDigits(StringUtils.pad(props.value));
 

@@ -15,7 +15,6 @@ export const Terminal = (props: ITerminalProps): React.JSX.Element => {
 	const { days, hours, minutes, seconds } = props.countdown;
 	const text: string = StringUtils.replace(TERMINAL_COUNTDOWN_TEXT, String(days), StringUtils.pad(hours), StringUtils.pad(minutes), StringUtils.pad(seconds));
 
-	// open by default only on big screens, phones and laptops keep the page area larger
 	useEffect(() => {
 		if (ref.current) ref.current.open = window.innerWidth > WIDE_SCREEN_WIDTH && window.innerHeight >= TALL_SCREEN_HEIGHT;
 	}, []);

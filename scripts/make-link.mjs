@@ -1,5 +1,3 @@
-// Usage: npm run link -- "Mansukhbhai Parsaniya" https://www.somedomain.com
-// Prints the personal invitation links for a guest name (Base64, UTF-8 and URL safe).
 const [name, site = "https://www.somedomain.com"] = process.argv.slice(2);
 
 if (!name) {

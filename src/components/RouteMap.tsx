@@ -17,7 +17,6 @@ interface IRouteMapProps {
 
 const CONFETTI: Array<number> = Array.from({ length: 8 }, (_, index) => index);
 
-/** Label with a white rounded background, like the place names on a navigation map */
 const Pill = (props: { x: number; y: number; text: string }): React.JSX.Element => {
 	const width: number = props.text.length * 5.2 + 14;
 	return (

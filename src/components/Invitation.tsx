@@ -14,7 +14,6 @@ export const Invitation = (props: IInvitationProps): React.JSX.Element => {
 			{props.lines.map((line, index) => {
 				switch (line.type) {
 					case EInvitationLine.GUEST:
-						// the guest name (from the url) is written on the dotted line, without a name the dots stay
 						return (
 							<motion.div key={index} className="guest" variants={item}>
 								{props.guest ? line.text.replace(/\.{3,}$/, "") : line.text}

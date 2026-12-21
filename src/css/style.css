@@ -1365,7 +1365,6 @@ html {
 	padding-inline: max(1.5rem, calc((100% - 40rem) / 2));
 }
 
-/* tablet */
 @media (min-width: 640px) {
 	html {
 		font-size: 17px;
@@ -1386,7 +1385,6 @@ html {
 	}
 }
 
-/* laptop / desktop: file explorer sidebar appears */
 @media (min-width: 960px) {
 	html {
 		font-size: 18px;
@@ -1424,7 +1422,6 @@ html {
 	}
 }
 
-/* phones in landscape: give the page all the height */
 @media (max-height: 520px) {
 	.ttl,
 	.term {

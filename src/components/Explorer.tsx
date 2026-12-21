@@ -9,7 +9,6 @@ interface IExplorerProps {
 	onClickTab: (index: number) => void;
 }
 
-/** File tree of the workspace, visible on laptop / desktop screens */
 export const Explorer = (props: IExplorerProps): React.JSX.Element => {
 	return (
 		<motion.aside className="explorer" variants={left}>

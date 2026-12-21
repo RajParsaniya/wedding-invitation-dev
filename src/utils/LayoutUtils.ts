@@ -1,6 +1,5 @@
 import type { MapLayout, MapRect, MapRects } from "../type";
 
-/** Fills the empty city blocks of the map layout with deterministic building footprints */
 export class LayoutUtils {
 	private constructor() {}
 

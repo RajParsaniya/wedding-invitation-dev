@@ -11,7 +11,6 @@ interface IRouteExports {
 	isArrived: boolean;
 }
 
-/** Drives the wedding car along the SVG route: position, heading, trail petals and the filled part of the route */
 export const useRoute = (): IRouteExports => {
 	const pathRef = useRef<SVGPathElement>(null);
 	const solidRef = useRef<SVGPathElement>(null);

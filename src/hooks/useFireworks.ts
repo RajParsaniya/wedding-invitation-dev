@@ -14,7 +14,6 @@ interface IFireworksState {
 	last: number;
 }
 
-/** One rocket -> one burst of sparks per call, drawn on a full-screen canvas */
 export const useFireworks = (): IFireworksExports => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const state = useRef<IFireworksState>({ particles: [], frame: 0, last: 0 });

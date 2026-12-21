@@ -34,7 +34,6 @@ export const useNavigation = (isBooted: boolean, onChange: () => void): INavigat
 		[index, onChange]
 	);
 
-	// keep the selected tab visible in the (scrollable) tab bar
 	useEffect(() => {
 		(tabsRef.current?.children[index] as HTMLElement | undefined)?.scrollIntoView({ inline: "center", block: "nearest" });
 	}, [index, isBooted]);

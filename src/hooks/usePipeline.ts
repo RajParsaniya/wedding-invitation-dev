@@ -23,7 +23,6 @@ interface IPipelineExports {
 	onClickRun: () => void;
 }
 
-/** Real status of every stage comes from the clock; "Run pipeline" plays a demo run */
 export const usePipeline = (now: number, autoRun: boolean): IPipelineExports => {
 	const [pipeline, setPipeline] = useState<Pipeline | undefined>(undefined);
 	const timer = useRef<number>(0);

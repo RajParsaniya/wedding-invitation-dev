@@ -9,7 +9,6 @@ interface ITourExports {
 	onStop: () => void;
 }
 
-/** Plays through the tabs once on its own. Any user interaction stops it for good. */
 export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTMLElement | null>, goTo: (index: number) => void): ITourExports => {
 	const [tour, setTour] = useState<ETour>(ETour.IDLE);
 	const [isAutoRun, setIsAutoRun] = useState<boolean>(false);
@@ -33,7 +32,6 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 		const next = setTimeout(() => goTo(index + 1), dwell);
 		const pipeline = tabs[index].id === ETab.SCHEDULE ? setTimeout(() => setIsAutoRun(true), TOUR_PIPELINE_DELAY) : undefined;
 
-		// gentle auto-scroll for long pages
 		const start: number = performance.now() + TOUR_SCROLL_DELAY;
 		const duration: number = dwell - TOUR_SCROLL_TAIL;
 		let frame: number = 0;

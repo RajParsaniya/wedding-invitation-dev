@@ -10,7 +10,6 @@ const petals = Array.from({ length: PETAL_COUNT }, (_, index) => ({
 	delay: (index * 1.7) % 8,
 }));
 
-/** Flowers and sparkles drifting up behind the page */
 export const Petals = (): React.JSX.Element => {
 	return (
 		<div className="petals" aria-hidden="true">

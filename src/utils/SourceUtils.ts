@@ -6,7 +6,6 @@ import { GuestUtils } from "./GuestUtils";
 import { JsonUtils } from "./JsonUtils";
 import { MapUtils } from "./MapUtils";
 
-/** Builds the "</> Source" view of every tab and highlights it (JSON / YAML / Markdown) */
 export class SourceUtils {
 	private constructor() {}
 

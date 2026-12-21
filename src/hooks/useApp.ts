@@ -38,7 +38,6 @@ export const useApp = (): IAppExports => {
 
 	const countdown: Countdown = DateUtils.countdown(DateUtils.toTime(WEDDING_TIMESTAMP) - now);
 
-	// arrow keys switch the tab (desktop keyboards), this also ends the auto-tour
 	useEffect(() => {
 		if (!isBooted) return;
 		const onKeyDown = (event: KeyboardEvent): void => {

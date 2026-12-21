@@ -9,7 +9,6 @@ interface IBootExports {
 	isReady: boolean;
 }
 
-/** Types the boot-screen terminal lines one by one */
 export const useBoot = (): IBootExports => {
 	const [lines, setLines] = useState<BootLines>([]);
 	const [isReady, setIsReady] = useState<boolean>(false);

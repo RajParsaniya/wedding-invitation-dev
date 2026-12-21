@@ -5,7 +5,6 @@ interface ITypewriterExports {
 	typed: string;
 }
 
-/** Types `text` out while `isActive`, returns an empty string otherwise */
 export const useTypewriter = (text: string, isActive: boolean): ITypewriterExports => {
 	const [typed, setTyped] = useState<string>("");
 
