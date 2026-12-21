@@ -1,0 +1,56 @@
+import { useAnimationFrame, useReducedMotion } from "motion/react";
+import { type MutableRefObject, type RefObject, useRef, useState } from "react";
+import { ROUTE_DRIVE_TIME, ROUTE_PAUSE_TIME, ROUTE_PETAL_GAP } from "../constants";
+
+interface IRouteExports {
+	pathRef: RefObject<SVGPathElement | null>;
+	solidRef: RefObject<SVGPathElement | null>;
+	carRef: RefObject<SVGGElement | null>;
+	petalRefs: MutableRefObject<Array<SVGTextElement | null>>;
+	percent: number;
+	isArrived: boolean;
+}
+
+/** Drives the wedding car along the SVG route: position, heading, trail petals and the filled part of the route */
+export const useRoute = (): IRouteExports => {
+	const pathRef = useRef<SVGPathElement>(null);
+	const solidRef = useRef<SVGPathElement>(null);
+	const carRef = useRef<SVGGElement>(null);
+	const petalRefs = useRef<Array<SVGTextElement | null>>([]);
+	const [percent, setPercent] = useState<number>(0);
+	const [isArrived, setIsArrived] = useState<boolean>(false);
+	const isReduced: boolean | null = useReducedMotion();
+
+	useAnimationFrame((time) => {
+		const path = pathRef.current;
+		const solid = solidRef.current;
+		const car = carRef.current;
+		if (!path || !solid || !car) return;
+
+		const cycle: number = ROUTE_DRIVE_TIME + ROUTE_PAUSE_TIME;
+		const elapsed: number = isReduced ? ROUTE_DRIVE_TIME : time % cycle;
+		const raw: number = Math.min(1, elapsed / ROUTE_DRIVE_TIME);
+		const progress: number = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+		const total: number = path.getTotalLength();
+		const distance: number = progress * total;
+		const point: DOMPoint = path.getPointAtLength(distance);
+		const ahead: DOMPoint = path.getPointAtLength(Math.min(total, distance + 2));
+		const angle: number = (Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180) / Math.PI;
+
+		car.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
+		car.setAttribute("opacity", !isReduced && elapsed > cycle - 450 ? "0" : "1");
+		solid.setAttribute("stroke-dasharray", `${distance} ${total}`);
+		petalRefs.current.forEach((petal, index) => {
+			if (!petal) return;
+			const behind: DOMPoint = path.getPointAtLength(Math.max(0, distance - (index + 1) * ROUTE_PETAL_GAP));
+			petal.setAttribute("transform", `translate(${behind.x} ${behind.y})`);
+			petal.setAttribute("opacity", progress > 0.02 && progress < 0.97 ? String(0.85 - index * 0.25) : "0");
+		});
+
+		const next: number = Math.round(progress * 100);
+		setPercent((value) => (value === next ? value : next));
+		setIsArrived((value) => (value === raw >= 1 ? value : raw >= 1));
+	});
+
+	return { pathRef, solidRef, carRef, petalRefs, percent, isArrived };
+};

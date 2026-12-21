@@ -1,0 +1,77 @@
+import { AnimatePresence, motion } from "motion/react";
+import { useApp } from "../hooks";
+import { tabs } from "../static";
+import { fade, windowShell } from "../theme";
+import { Boot, Explorer, Fireworks, Pane, Petals, ScrollProgress, StatusBar, TabBar, Terminal, TitleBar, ToolBar, TourBar } from ".";
+
+export const App = (): React.JSX.Element => {
+	const {
+		canvasRef,
+		mainRef,
+		tabsRef,
+		now,
+		countdown,
+		isBooted,
+		index,
+		tab,
+		slide,
+		mode,
+		tour,
+		isAutoRun,
+		guest,
+		onOpen,
+		onStop,
+		onClickTab,
+		onClickNext,
+		onClickMode,
+	} = useApp();
+
+	return (
+		<>
+			<Fireworks canvasRef={canvasRef} />
+			<AnimatePresence>{!isBooted && <Boot key="boot" onOpen={onOpen} />}</AnimatePresence>
+			{isBooted && (
+				<motion.div
+					className="win"
+					variants={windowShell}
+					initial="hidden"
+					animate="show"
+					onPointerDownCapture={onStop}
+					onKeyDownCapture={onStop}
+					onWheel={onStop}
+					onTouchStart={onStop}
+				>
+					<Petals />
+					<TitleBar />
+					<div className="body">
+						<Explorer tabs={tabs} index={index} onClickTab={onClickTab} />
+						<div className="editor">
+							<TabBar tabs={tabs} index={index} tabsRef={tabsRef} onClickTab={onClickTab} />
+							<ToolBar mode={mode} onClickMode={onClickMode} />
+							<TourBar tour={tour} />
+							<ScrollProgress mainRef={mainRef} />
+							<motion.main ref={mainRef} variants={fade}>
+								<AnimatePresence mode="wait" custom={slide}>
+									<Pane
+										key={index}
+										tab={tab}
+										next={tabs[index + 1]}
+										slide={slide}
+										mode={mode}
+										now={now}
+										countdown={countdown}
+										isAutoRun={isAutoRun}
+										guest={guest}
+										onClickNext={onClickNext}
+									/>
+								</AnimatePresence>
+							</motion.main>
+							<Terminal countdown={countdown} />
+						</div>
+					</div>
+					<StatusBar language={tab.language} />
+				</motion.div>
+			)}
+		</>
+	);
+};
