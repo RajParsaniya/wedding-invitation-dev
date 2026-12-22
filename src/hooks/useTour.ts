@@ -7,18 +7,26 @@ import { ScrollUtils } from "../utils";
 interface ITourExports {
 	tour: ETour;
 	isAutoRun: boolean;
+	isVenueAutoRun: boolean;
 	onStop: () => void;
 	onScheduleComplete: () => void;
+	onVenueComplete: () => void;
 }
 
 export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTMLElement | null>, goTo: (index: number) => void): ITourExports => {
 	const [tour, setTour] = useState<ETour>(ETour.IDLE);
+	const [isVenueComplete, setIsVenueComplete] = useState<boolean>(false);
 	const isAutoRun: boolean = tour === ETour.RUNNING && tabs[index].id === ETab.SCHEDULE;
+	const isVenueAutoRun: boolean = tour === ETour.RUNNING && tabs[index].id === ETab.VENUES;
 
 	const onStop = useCallback((): void => setTour(ETour.STOPPED), []);
 	const onScheduleComplete = useCallback((): void => {
 		if (isAutoRun) goTo(index + 1);
 	}, [isAutoRun, goTo, index]);
+
+	const onVenueComplete = useCallback((): void => {
+		if (isVenueAutoRun) setIsVenueComplete(true);
+	}, [isVenueAutoRun]);
 
 	useEffect(() => {
 		if (!isBooted) return;
@@ -28,7 +36,7 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 
 	useEffect(() => {
 		const main: HTMLElement | null = mainRef.current;
-		if (tour !== ETour.RUNNING || !main || isAutoRun) return;
+		if (tour !== ETour.RUNNING || !main || isAutoRun || (isVenueAutoRun && !isVenueComplete)) return;
 		const dwell: number = TOUR_DWELL[index];
 		if (!dwell) {
 			const stop = setTimeout(() => setTour(ETour.STOPPED), 0);
@@ -42,7 +50,7 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 			clearTimeout(next);
 			stopScroll();
 		};
-	}, [tour, index, goTo, mainRef, isAutoRun]);
+	}, [tour, index, goTo, mainRef, isAutoRun, isVenueAutoRun, isVenueComplete]);
 
-	return { tour, isAutoRun, onStop, onScheduleComplete };
+	return { tour, isAutoRun, isVenueAutoRun, onStop, onScheduleComplete, onVenueComplete };
 };

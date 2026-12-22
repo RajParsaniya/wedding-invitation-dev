@@ -19,10 +19,12 @@ interface IAppExports {
 	mode: EViewMode;
 	tour: ETour;
 	isAutoRun: boolean;
+	isVenueAutoRun: boolean;
 	guest?: string;
 	onOpen: () => void;
 	onStop: () => void;
 	onScheduleComplete: () => void;
+	onVenueComplete: () => void;
 	onClickTab: (index: number) => void;
 	onClickNext: () => void;
 	onClickMode: (mode: EViewMode) => void;
@@ -35,7 +37,7 @@ export const useApp = (): IAppExports => {
 	const { guest } = useGuest();
 	const { canvasRef, fire } = useFireworks();
 	const { index, tab, slide, mode, mainRef, tabsRef, goTo, onClickTab, onClickNext, onClickMode } = useNavigation(isBooted, fire);
-	const { tour, isAutoRun, onStop, onScheduleComplete } = useTour(isBooted, index, mainRef, goTo);
+	const { tour, isAutoRun, isVenueAutoRun, onStop, onScheduleComplete, onVenueComplete } = useTour(isBooted, index, mainRef, goTo);
 
 	const countdown: Countdown = DateUtils.countdown(DateUtils.toTime(WEDDING_TIMESTAMP) - now);
 
@@ -70,10 +72,12 @@ export const useApp = (): IAppExports => {
 		mode,
 		tour,
 		isAutoRun,
+		isVenueAutoRun,
 		guest,
 		onOpen,
 		onStop,
 		onScheduleComplete,
+		onVenueComplete,
 		onClickTab,
 		onClickNext,
 		onClickMode,

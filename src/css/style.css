@@ -1083,6 +1083,11 @@ main {
 	color: #fff;
 }
 
+.rm-nav > div {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
 .rm-nav b {
 	display: block;
 	font-size: 0.875rem;
@@ -1098,12 +1103,14 @@ main {
 }
 
 .rm-arrow {
+	flex-shrink: 0;
 	font-size: 1.625rem;
 	line-height: 1;
 }
 
 .rm-wrap {
 	position: relative;
+	min-width: 0;
 }
 
 .rm-svg {
@@ -1178,7 +1185,7 @@ main {
 .rm-roadname,
 .rm-area,
 .rm-pilltext {
-	font-size: 7.5px;
+	font-size: 9px;
 	font-weight: 600;
 }
 
@@ -1270,6 +1277,7 @@ main {
 }
 
 .rm-pilltext {
+	font-size: 10px;
 	fill: #202124;
 	text-anchor: middle;
 }
@@ -1317,13 +1325,18 @@ main {
 }
 
 .rm-times {
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.5rem;
 	padding: 0.5rem 0.625rem;
 	border-top: 1px solid var(--bd);
 	font-size: 0.7188rem;
 	color: var(--mu);
+	overflow-wrap: anywhere;
+}
+
+.rm-times span:last-child {
+	text-align: right;
 }
 
 html {
@@ -1499,10 +1512,36 @@ html {
 	}
 }
 
+.venues {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+main:has(.venues) {
+	container-type: size;
+}
+
 .routemap {
 	width: 100%;
+	min-width: 0;
 	max-width: 36rem;
+	max-width: min(36rem, max(16rem, calc((100cqh - 7.25rem) * 1.416667)));
+	container-type: inline-size;
 	margin-inline: auto;
+}
+
+@container (max-width: 340px) {
+	.rm-nav {
+		padding-inline: 0.5rem;
+	}
+
+	.rm-times {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.125rem;
+	}
+
+	.rm-times span:last-child {
+		text-align: left;
+	}
 }
 
 @media (max-height: 520px) {
