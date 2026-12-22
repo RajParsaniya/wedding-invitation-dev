@@ -20,11 +20,11 @@ interface IRouteMapProps {
 const CONFETTI: Array<number> = Array.from({ length: 8 }, (_, index) => index);
 
 const Pill = (props: { x: number; y: number; text: string; mapWidth: number }): React.JSX.Element => {
-	const width: number = Math.min(props.mapWidth - 12, Math.max(88, props.text.length * 6 + 16));
+	const width: number = Math.min(props.mapWidth - 12, Math.max(70, props.text.length * 4.5 + 12));
 	const x: number = Math.min(props.mapWidth - width / 2 - 6, Math.max(width / 2 + 6, props.x));
 	return (
 		<g transform={`translate(${x} ${props.y})`}>
-			<rect className="rm-pill" x={-width / 2} y="-9" width={width} height="18" rx="9" />
+			<rect className="rm-pill" x={-width / 2} y="-7.5" width={width} height="15" rx="7.5" />
 			<text className="rm-pilltext" dominantBaseline="central">
 				{props.text}
 			</text>
@@ -172,6 +172,7 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 						<text
 							key={index}
 							className="rm-emoji"
+							dominantBaseline="central"
 							opacity="0"
 							ref={(element) => {
 								petalRefs.current[index] = element;

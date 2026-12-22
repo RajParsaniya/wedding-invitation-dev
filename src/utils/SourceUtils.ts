@@ -4,7 +4,6 @@ import { couple, darshana, events, family, invitation, kshama, mosal, names, poe
 import type { FamilyPairs } from "../type";
 import { GuestUtils } from "./GuestUtils";
 import { JsonUtils } from "./JsonUtils";
-import { MapUtils } from "./MapUtils";
 
 export class SourceUtils {
 	private constructor() {}
@@ -42,7 +41,7 @@ export class SourceUtils {
 					venues
 						.map(
 							(venue) =>
-								`${venue.id === EVenue.RESIDENCE ? "residence" : "wedding"}:\n  title: ${venue.title}\n  address: |\n${venue.lines.map((line) => "    " + line).join("\n")}\n  map: ${MapUtils.google(venue.query)}`
+								`${venue.id === EVenue.RESIDENCE ? "residence" : "wedding"}:\n  title: ${venue.title}\n  address: |\n${venue.lines.map((line) => "    " + line).join("\n")}`
 						)
 						.join("\n")
 				);

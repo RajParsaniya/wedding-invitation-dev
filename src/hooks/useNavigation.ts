@@ -40,7 +40,11 @@ export const useNavigation = (isBooted: boolean, onChange: () => void): INavigat
 
 	const onClickTab = (value: number): void => goTo(value);
 	const onClickNext = (): void => goTo(index + 1);
-	const onClickMode = (value: EViewMode): void => setMode(value);
+	const onClickMode = (value: EViewMode): void => {
+		if (value === mode) return;
+		setMode(value);
+		if (value === EViewMode.PREVIEW) onChange();
+	};
 
 	return { index, tab: tabs[index], slide, mode, mainRef, tabsRef, goTo, onClickTab, onClickNext, onClickMode };
 };

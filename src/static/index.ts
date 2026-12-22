@@ -25,7 +25,7 @@ export const events: Array<IWeddingEvent> = [
 	{
 		id: "raas_garba",
 		icon: "💃",
-		name: "રાસ-ગરબા",
+		name: "રાસ ગરબા",
 		tithi: "સં. ૨૦૮૩ મહાસુદ-૧૫",
 		date: "તા. ૨૦-૦૨-૨૦૨૭, શનિવાર",
 		time: "રાત્રે ૯-૦૦ કલાકે",
@@ -70,8 +70,8 @@ export const venues: Array<IVenue> = [
 	{
 		id: EVenue.WEDDING,
 		title: "શુભ લગ્ન સ્થળ",
-		lines: ["ઓલ ગુજરાત રિસોર્ટ ટ્રસ્ટ", "D-54, ડાયમંડ પાર્ક, N.H. No. 8,", "GIDC નરોડા, અમદાવાદ"],
-		query: "All Gujarat Resort Trust D-54 Diamond Park NH 8 GIDC Naroda Ahmedabad",
+		lines: ["ઓલ ગુજરાત રિસોર્ટ ટ્રસ્ટ", "D-54, ડાયમંડ પાર્ક, N.H. No. 8,", "GIDC નરોડા, અમદાવાદ - 382330"],
+		query: "All Gujarat Resort Trust D-54 Diamond Park NH 8 GIDC Naroda Ahmedabad 382330",
 	},
 ];
 
