@@ -50,7 +50,7 @@ const StageLogContent = (props: IStageLogContentProps): React.JSX.Element => {
 					animate={{ opacity: 1, y: 0 }}
 					transition={props.isReduced ? { duration: 0 } : SOFT_SPRING}
 				>
-					exit code: {isPassed ? "0 ✓" : "—"}
+					exit code: {isPassed ? "0" : "—"}
 				</motion.span>
 			</div>
 			<dl className="log-details">
