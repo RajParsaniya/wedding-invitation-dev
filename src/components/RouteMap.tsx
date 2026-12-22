@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { MAP_ATTRIBUTION_TEXT, ROUTE_ARRIVED_TEXT, ROUTE_GPS_TEXT, ROUTE_PETAL_COUNT, ROUTE_TOWARDS_TEXT } from "../constants";
 import { useRoute } from "../hooks";
 import { pop } from "../theme";
@@ -9,6 +9,8 @@ import { LayoutUtils, StringUtils } from "../utils";
 interface IRouteMapProps {
 	route: Route;
 	layout: MapLayout;
+	autoRun: boolean;
+	onAutoComplete: () => void;
 	homeTitle: string;
 	partyTitle: string;
 	jaan?: WeddingEvent;
@@ -17,12 +19,13 @@ interface IRouteMapProps {
 
 const CONFETTI: Array<number> = Array.from({ length: 8 }, (_, index) => index);
 
-const Pill = (props: { x: number; y: number; text: string }): React.JSX.Element => {
-	const width: number = props.text.length * 5.2 + 14;
+const Pill = (props: { x: number; y: number; text: string; mapWidth: number }): React.JSX.Element => {
+	const width: number = Math.min(props.mapWidth - 12, Math.max(88, props.text.length * 6 + 16));
+	const x: number = Math.min(props.mapWidth - width / 2 - 6, Math.max(width / 2 + 6, props.x));
 	return (
-		<g transform={`translate(${props.x} ${props.y})`}>
-			<rect className="rm-pill" x={-width / 2} y="-8" width={width} height="14" rx="7" />
-			<text className="rm-pilltext" y="2.5">
+		<g transform={`translate(${x} ${props.y})`}>
+			<rect className="rm-pill" x={-width / 2} y="-9" width={width} height="18" rx="9" />
+			<text className="rm-pilltext" dominantBaseline="central">
 				{props.text}
 			</text>
 		</g>
@@ -30,11 +33,15 @@ const Pill = (props: { x: number; y: number; text: string }): React.JSX.Element 
 };
 
 export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
-	const { pathRef, solidRef, carRef, petalRefs, percent, isArrived } = useRoute();
+	const { pathRef, solidRef, carRef, petalRefs, percent, isArrived } = useRoute(props.autoRun);
 	const isReduced: boolean | null = useReducedMotion();
 	const { home, party } = props.route;
-	const { layout } = props;
+	const { layout, autoRun, onAutoComplete } = props;
 	const buildings = useMemo(() => LayoutUtils.buildings(layout), [layout]);
+
+	useEffect(() => {
+		if (isArrived && autoRun) onAutoComplete();
+	}, [isArrived, autoRun, onAutoComplete]);
 
 	return (
 		<motion.div className="routemap" variants={pop}>
@@ -46,7 +53,7 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 				</div>
 			</div>
 			<div className="rm-wrap">
-				<svg className="rm-svg" viewBox={`0 0 ${layout.width} ${layout.height}`} role="img" aria-label={`${props.homeTitle} → ${props.partyTitle}`}>
+				<svg className="rm-svg" viewBox={`0 0 ${layout.width} ${layout.height}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={`${props.homeTitle} → ${props.partyTitle}`}>
 					<rect className="rm-land" width={layout.width} height={layout.height} />
 					{layout.zones.map((rect, index) => (
 						<rect key={index} className="rm-zone" {...rect} rx="3" />
@@ -82,12 +89,12 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 
 					<path id="rm-main-road" d={layout.arterials[2]} fill="none" />
 					<text className="rm-roadname">
-						<textPath href="#rm-main-road" startOffset="150">
+						<textPath href="#rm-main-road" startOffset="65%" textAnchor="middle">
 							{layout.roadName}
 						</textPath>
 					</text>
 					{layout.areas.map((area) => (
-						<text key={area.text} className="rm-area" x={area.x} y={area.y}>
+						<text key={area.text} className="rm-area" x={area.x} y={area.y} textAnchor="middle">
 							{area.text}
 						</text>
 					))}
@@ -118,7 +125,7 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 						/>
 						<circle className="rm-origin" r="5.5" />
 					</g>
-					<Pill x={home.x} y={home.y + 17} text={props.homeTitle} />
+					<Pill x={home.x} y={home.y + 17} text={props.homeTitle} mapWidth={layout.width} />
 
 					<g transform={`translate(${party.x} ${party.y})`}>
 						{isArrived && (
@@ -133,10 +140,10 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 									<motion.text
 										key={value}
 										className="rm-emoji"
-										initial={{ x: 0, y: -18, opacity: 1, scale: 0.5 }}
+										initial={{ x: 0, y: -8, opacity: 1, scale: 0.5 }}
 										animate={{
-											x: Math.cos((value / CONFETTI.length) * Math.PI * 2) * 34,
-											y: -18 + Math.sin((value / CONFETTI.length) * Math.PI * 2) * 34,
+											x: Math.cos((value / CONFETTI.length) * Math.PI * 2) * 26,
+											y: -8 + Math.sin((value / CONFETTI.length) * Math.PI * 2) * 26,
 											opacity: 0,
 											scale: 1,
 										}}
@@ -159,7 +166,7 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 							🎊
 						</motion.text>
 					</g>
-					<Pill x={party.x} y={party.y + 13} text={props.partyTitle} />
+					<Pill x={party.x} y={party.y + 13} text={props.partyTitle} mapWidth={layout.width} />
 
 					{Array.from({ length: ROUTE_PETAL_COUNT }, (_, index) => (
 						<text

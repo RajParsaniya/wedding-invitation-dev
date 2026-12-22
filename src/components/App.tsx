@@ -18,10 +18,12 @@ export const App = (): React.JSX.Element => {
 		mode,
 		tour,
 		isAutoRun,
+		isVenueAutoRun,
 		guest,
 		onOpen,
 		onStop,
 		onScheduleComplete,
+		onVenueComplete,
 		onClickTab,
 		onClickNext,
 		onClickMode,
@@ -62,7 +64,9 @@ export const App = (): React.JSX.Element => {
 										now={now}
 										countdown={countdown}
 										isAutoRun={isAutoRun}
+										isVenueAutoRun={isVenueAutoRun}
 										onScheduleComplete={onScheduleComplete}
+										onVenueComplete={onVenueComplete}
 										guest={guest}
 										onClickNext={onClickNext}
 									/>

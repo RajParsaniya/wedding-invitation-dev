@@ -10,14 +10,18 @@ interface IVenuesProps {
 	events: WeddingEvents;
 	route: Route;
 	layout: MapLayout;
+	autoRun: boolean;
+	onAutoComplete: () => void;
 }
 
 export const Venues = (props: IVenuesProps): React.JSX.Element => {
 	return (
-		<motion.div className="stack" variants={stagger}>
+		<motion.div className="stack venues" variants={stagger}>
 			<RouteMap
 				route={props.route}
 				layout={props.layout}
+				autoRun={props.autoRun}
+				onAutoComplete={props.onAutoComplete}
 				homeTitle={props.venues[0].title}
 				partyTitle={props.venues[1].title}
 				jaan={props.events.find((event) => event.id === JAAN_EVENT_ID)}

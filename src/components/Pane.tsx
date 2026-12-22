@@ -15,7 +15,9 @@ interface IPaneProps {
 	now: number;
 	countdown: Countdown;
 	isAutoRun: boolean;
+	isVenueAutoRun: boolean;
 	onScheduleComplete: () => void;
+	onVenueComplete: () => void;
 	guest?: string;
 	onClickNext: () => void;
 }
@@ -30,7 +32,9 @@ export const Pane = (props: IPaneProps): React.JSX.Element => {
 			case ETab.SCHEDULE:
 				return <Schedule events={events} now={props.now} autoRun={props.isAutoRun} onAutoComplete={props.onScheduleComplete} />;
 			case ETab.VENUES:
-				return <Venues venues={venues} events={events} route={route} layout={mapLayout} />;
+				return (
+					<Venues venues={venues} events={events} route={route} layout={mapLayout} autoRun={props.isVenueAutoRun} onAutoComplete={props.onVenueComplete} />
+				);
 			case ETab.FAMILY:
 				return <Family family={family} mosal={mosal} darshana={darshana} />;
 			default:
