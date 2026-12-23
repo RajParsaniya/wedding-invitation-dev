@@ -2,6 +2,7 @@ export * from "./useApp";
 export * from "./useBoot";
 export * from "./useFireworks";
 export * from "./useGuest";
+export * from "./useMusic";
 export * from "./useNavigation";
 export * from "./useNow";
 export * from "./usePipeline";
