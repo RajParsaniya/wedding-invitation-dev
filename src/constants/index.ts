@@ -5,6 +5,11 @@ export const TERMINAL_LABEL: string = "Terminal";
 export const TERMINAL_USER: string = "raj@wedding";
 export const STATUS_TEXT: string = "⎇ main   ✓ build passing   0 errors";
 export const STATUS_LANGUAGE_TEXT: string = "{0} · UTF-8";
+export const MUSIC_LABEL: string = "Background music";
+export const MUSIC_PLAY_BUTTON: string = "Play background music";
+export const MUSIC_PAUSE_BUTTON: string = "Pause background music";
+export const MUSIC_SOURCE: string = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/assets/kesariya-flute.mp3`;
+export const MUSIC_VOLUME: number = 0.25;
 
 export const OPEN_BUTTON: string = "Open Workspace";
 export const SKIP_BUTTON: string = "skip >";

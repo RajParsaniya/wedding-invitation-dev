@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useApp } from "../hooks";
+import { MUSIC_SOURCE } from "../constants";
+import { useApp, useMusic } from "../hooks";
 import { tabs } from "../static";
 import { fade, windowShell } from "../theme";
 import { Boot, Explorer, Fireworks, Pane, Petals, ScrollProgress, StatusBar, TabBar, Terminal, TitleBar, ToolBar, TourBar } from ".";
@@ -29,10 +30,26 @@ export const App = (): React.JSX.Element => {
 		onClickMode,
 	} = useApp();
 
+	const { audioRef, isMusicPlaying, onStartMusic, onToggleMusic, onMusicPlay, onMusicPause } = useMusic();
+
+	const onOpenWorkspace = (): void => {
+		onStartMusic();
+		onOpen();
+	};
+
 	return (
 		<>
+			<audio
+				ref={audioRef}
+				src={MUSIC_SOURCE}
+				loop
+				preload="auto"
+				onPlay={onMusicPlay}
+				onPause={onMusicPause}
+				onError={onMusicPause}
+			/>
 			<Fireworks canvasRef={canvasRef} />
-			<AnimatePresence>{!isBooted && <Boot key="boot" onOpen={onOpen} />}</AnimatePresence>
+			<AnimatePresence>{!isBooted && <Boot key="boot" onOpen={onOpenWorkspace} />}</AnimatePresence>
 			{isBooted && (
 				<motion.div
 					className="win"
@@ -75,7 +92,7 @@ export const App = (): React.JSX.Element => {
 							<Terminal countdown={countdown} />
 						</div>
 					</div>
-					<StatusBar language={tab.language} />
+					<StatusBar language={tab.language} isMusicPlaying={isMusicPlaying} onToggleMusic={onToggleMusic} />
 				</motion.div>
 			)}
 		</>
