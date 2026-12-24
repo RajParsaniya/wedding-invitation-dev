@@ -3,7 +3,7 @@ import type { IBootLine, ICommit, ICouple, IFamilyPair, IInvitationLine, IMapLay
 
 export const tabs: Array<ITab> = [
 	{ id: ETab.README, kind: ESourceKind.MARKDOWN, language: "Markdown" },
-	{ id: ETab.INVITATION, kind: ESourceKind.MARKDOWN, language: "Markdown" },
+	{ id: ETab.INVITATION, kind: ESourceKind.JAVASCRIPT, language: "JavaScript" },
 	{ id: ETab.SCHEDULE, kind: ESourceKind.JSON, language: "JSON" },
 	{ id: ETab.VENUES, kind: ESourceKind.YAML, language: "YAML" },
 	{ id: ETab.FAMILY, kind: ESourceKind.TYPESCRIPT, language: "TypeScript" },

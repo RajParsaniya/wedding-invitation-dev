@@ -172,6 +172,7 @@ body {
 	color: var(--ac);
 }
 
+.file-kind-js,
 .file-kind-json {
 	color: #b58216;
 }
@@ -536,10 +537,6 @@ main {
 	border-radius: 0.625rem;
 	background: var(--cd);
 	transition: border-color 0.18s ease;
-}
-
-.family-branch.is-tour-highlight {
-	border-color: var(--ac);
 }
 
 .pv .family-branch-heading {

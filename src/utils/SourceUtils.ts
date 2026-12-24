@@ -1,5 +1,5 @@
-import { DARSHANA_HEADING, FAMILY_HEADING, INVITATION_HEADING, KSHAMA_HEADING, MOSAL_HEADING, POEM_HEADING, SOURCE_WEDDING_DATE } from "../constants";
-import { allTabs, EInvitationLine, ESourceKind, ETab, EVenue } from "../enums";
+import { KSHAMA_HEADING, POEM_HEADING, SOURCE_WEDDING_DATE } from "../constants";
+import { allTabs, ESourceKind, ETab, EVenue } from "../enums";
 import { couple, darshana, events, family, invitation, kshama, mosal, names, poem, venues } from "../static";
 import type { FamilyPairs } from "../type";
 import { GuestUtils } from "./GuestUtils";
@@ -23,10 +23,11 @@ export class SourceUtils {
 					"status: ready to deploy",
 				].join("\n");
 			case ETab.INVITATION:
-				return (
-					`${INVITATION_HEADING}\n\n` +
-					invitation.map((line) => (line.type === EInvitationLine.NAME ? "## " : "") + GuestUtils.apply(line.text, guest)).join("\n\n")
-				);
+				return [
+					"export const invitation = [",
+					...invitation.map((line) => `  { type: ${JsonUtils.toString(line.type)}, text: ${JsonUtils.toString(GuestUtils.apply(line.text, guest))} },`),
+					"];",
+				].join("\n");
 			case ETab.SCHEDULE:
 				return JsonUtils.toString(
 					{
@@ -37,7 +38,6 @@ export class SourceUtils {
 				);
 			case ETab.VENUES:
 				return (
-					"# venues.yaml\n" +
 					venues
 						.map(
 							(venue) =>
@@ -52,18 +52,15 @@ export class SourceUtils {
 					"  second: string;",
 					"};",
 					"",
-					`// ${FAMILY_HEADING}`,
 					"export const family: FamilyPair[] = [",
 					SourceUtils.pairs(family),
 					"];",
 					"",
-					`// ${MOSAL_HEADING}`,
-					"export const mosal: string[] = [",
+					"export const familySide: string[] = [",
 					...mosal.map((value) => `  ${JsonUtils.toString(value)},`),
 					"];",
 					"",
-					`// ${DARSHANA_HEADING}`,
-					"export const darshana: FamilyPair[] = [",
+					"export const wellWisher: FamilyPair[] = [",
 					SourceUtils.pairs(darshana),
 					"];",
 				].join("\n");
@@ -95,7 +92,7 @@ export class SourceUtils {
 				} else if (kind === ESourceKind.YAML) {
 					html = html.replace(/^(\s*)([\w-]+):/, '$1<i class="k">$2</i>:');
 					if (/^\s*#/.test(line)) html = `<i class="c">${html}</i>`;
-				} else if (kind === ESourceKind.TYPESCRIPT || kind === ESourceKind.SHELL) {
+				} else if (kind === ESourceKind.JAVASCRIPT || kind === ESourceKind.TYPESCRIPT || kind === ESourceKind.SHELL) {
 					html = SourceUtils.highlightCode(line, kind);
 				} else if (/^#/.test(line)) {
 					html = `<i class="h">${html}</i>`;
@@ -114,7 +111,7 @@ export class SourceUtils {
 	}
 
 	private static shellPrint(value: string): string {
-		return `printf '%s\\n' '${value.replace(/'/g, "'\\''")}'`;
+		return `printf '${value.replace(/\\/g, "\\\\").replace(/%/g, "%%").replace(/'/g, "'\\''")}'`;
 	}
 
 	private static highlightCode(line: string, kind: ESourceKind): string {

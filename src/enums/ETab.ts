@@ -1,6 +1,6 @@
 export enum ETab {
 	README = "README.md",
-	INVITATION = "invitation.md",
+	INVITATION = "invitation.js",
 	SCHEDULE = "schedule.json",
 	VENUES = "venues.yaml",
 	FAMILY = "family.ts",

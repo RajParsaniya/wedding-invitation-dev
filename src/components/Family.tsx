@@ -39,7 +39,7 @@ const FamilySection = (props: IFamilySectionProps): React.JSX.Element => {
 		<CardEntrance className="family-card-entry">
 			<motion.section
 				ref={cardRef}
-				className={`family-branch${props.isHighlighted ? " is-tour-highlight" : ""}`}
+				className="family-branch"
 				animate={isReduced ? undefined : { y: props.isHighlighted ? -2 : 0 }}
 				whileHover={isReduced ? undefined : CARD_HOVER}
 				whileTap={isReduced ? undefined : CARD_TAP}

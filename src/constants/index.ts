@@ -46,7 +46,6 @@ export const BADGE_PERCENT: string = "100%";
 export const BADGE_DEPLOY: string = "deploy";
 export const BADGE_DATE: string = "21-02-2027";
 
-export const INVITATION_HEADING: string = "# invitation.md";
 export const FAMILY_HEADING: string = "લી. સ્નેહાધીન";
 export const MOSAL_HEADING: string = "મોસાળ પક્ષ";
 export const DARSHANA_HEADING: string = "દર્શનાભિલાષી";

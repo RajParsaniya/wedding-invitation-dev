@@ -6,6 +6,7 @@ interface IFileIconProps {
 
 const icons: Record<ESourceKind, string> = {
 	[ESourceKind.MARKDOWN]: "MD",
+	[ESourceKind.JAVASCRIPT]: "JS",
 	[ESourceKind.JSON]: "{}",
 	[ESourceKind.YAML]: "Y",
 	[ESourceKind.TYPESCRIPT]: "TS",
