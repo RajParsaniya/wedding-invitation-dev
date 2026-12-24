@@ -29,7 +29,8 @@ export const useNavigation = (isBooted: boolean, onChange: () => void): INavigat
 			setSlide(value >= index ? ESlide.FORWARD : ESlide.BACKWARD);
 			setIndex(value);
 			onChange();
-			if (mainRef.current) mainRef.current.scrollTop = 0;
+			const main = mainRef.current;
+			if (value === index && main?.querySelector<HTMLElement>("[data-tab]")?.dataset.tab === tabs[value].id) main.scrollTop = 0;
 		},
 		[index, onChange]
 	);

@@ -25,7 +25,7 @@ export const Blessings = (props: IBlessingsProps): React.JSX.Element => {
 	}, [isAcknowledged, isReduced]);
 
 	return (
-		<motion.div className="blessings" variants={stagger}>
+		<div className="blessings">
 			<section className="blessings-tahuko" aria-labelledby={tahukoId}>
 				<motion.h2 id={tahukoId} className="blessings-heading" variants={item}>
 					{POEM_HEADING}
@@ -64,6 +64,6 @@ export const Blessings = (props: IBlessingsProps): React.JSX.Element => {
 					</div>
 				</motion.div>
 			</section>
-		</motion.div>
+		</div>
 	);
 };

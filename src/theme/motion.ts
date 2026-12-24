@@ -10,6 +10,11 @@ export const stagger: Variants = {
 	show: { transition: { staggerChildren: 0.06, delayChildren: 0.25 } },
 };
 
+export const immediateStagger: Variants = {
+	hidden: {},
+	show: { transition: { staggerChildren: 0.06 } },
+};
+
 const CARD_STAGGER = 0.14;
 const CARD_DELAY = 0.1;
 

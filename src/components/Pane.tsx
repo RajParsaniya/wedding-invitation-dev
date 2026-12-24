@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
+import { useLayoutEffect, useRef } from "react";
 import { NEXT_BUTTON } from "../constants";
-import { ESlide, ETab, ETour, EViewMode } from "../enums";
+import { ESlide, ETab, EViewMode } from "../enums";
 import { couple, darshana, events, family, invitation, kshama, mapLayout, mosal, names, poem, route, venues } from "../static";
-import { item, pane, stagger } from "../theme";
+import { immediateStagger, item, pane, stagger } from "../theme";
 import type { Countdown, Tab } from "../type";
 import { StringUtils } from "../utils";
 import { Blessings, Family, Invitation, Readme, Schedule, SourceView, Venues } from ".";
@@ -14,7 +15,6 @@ interface IPaneProps {
 	mode: EViewMode;
 	now: number;
 	countdown: Countdown;
-	tour: ETour;
 	isAutoRun: boolean;
 	isVenueAutoRun: boolean;
 	onScheduleComplete: () => void;
@@ -24,6 +24,13 @@ interface IPaneProps {
 }
 
 export const Pane = (props: IPaneProps): React.JSX.Element => {
+	const paneRef = useRef<HTMLElement>(null);
+
+	useLayoutEffect(() => {
+		const main = paneRef.current?.closest("main");
+		if (main) main.scrollTop = 0;
+	}, [props.tab.id]);
+
 	const getPreview = (): React.JSX.Element => {
 		switch (props.tab.id) {
 			case ETab.README:
@@ -37,19 +44,19 @@ export const Pane = (props: IPaneProps): React.JSX.Element => {
 					<Venues venues={venues} events={events} route={route} layout={mapLayout} autoRun={props.isVenueAutoRun} onAutoComplete={props.onVenueComplete} />
 				);
 			case ETab.FAMILY:
-				return <Family family={family} mosal={mosal} darshana={darshana} autoRun={props.tour === ETour.RUNNING} />;
+				return <Family family={family} mosal={mosal} darshana={darshana} />;
 			default:
 				return <Blessings poem={poem} names={names} kshama={kshama} />;
 		}
 	};
 
 	return (
-		<motion.section className="pane" custom={props.slide} variants={pane} initial="enter" animate="center" exit="exit">
+		<motion.section ref={paneRef} className="pane" data-tab={props.tab.id} custom={props.slide} variants={pane} initial="enter" animate="center" exit="exit">
 			<AnimatePresence mode="wait">
 				{props.mode === EViewMode.SOURCE ? (
 					<SourceView key="source" tab={props.tab.id} kind={props.tab.kind} guest={props.guest} />
 				) : (
-					<motion.div key="preview" className="pv" variants={stagger} initial="hidden" animate="show" exit={{ opacity: 0 }}>
+					<motion.div key="preview" className="pv" variants={props.tab.id === ETab.BLESSINGS ? immediateStagger : stagger} initial="hidden" animate="show" exit={{ opacity: 0 }}>
 						{getPreview()}
 						{props.next && (
 							<motion.button className="nx" variants={item} whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }} onClick={props.onClickNext}>

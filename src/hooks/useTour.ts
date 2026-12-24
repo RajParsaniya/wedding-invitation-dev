@@ -1,5 +1,5 @@
 import { type RefObject, useCallback, useEffect, useState } from "react";
-import { TOUR_DWELL, TOUR_SCROLL_DELAY, TOUR_SCROLL_TAIL, TOUR_START_DELAY } from "../constants";
+import { TOUR_BLESSINGS_SCROLL_DELAY, TOUR_DWELL, TOUR_SCROLL_DELAY, TOUR_SCROLL_TAIL, TOUR_START_DELAY } from "../constants";
 import { ETab, ETour } from "../enums";
 import { tabs } from "../static";
 import { ScrollUtils } from "../utils";
@@ -43,7 +43,7 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 			return () => clearTimeout(stop);
 		}
 		const isLast: boolean = index === tabs.length - 1;
-		const delay: number = TOUR_SCROLL_DELAY;
+		const delay: number = isVenueAutoRun ? 0 : isLast ? TOUR_BLESSINGS_SCROLL_DELAY : TOUR_SCROLL_DELAY;
 		const duration: number = dwell - delay - (TOUR_SCROLL_TAIL - TOUR_SCROLL_DELAY);
 		const next = setTimeout(() => {
 			if (isLast) {
@@ -53,7 +53,12 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 			}
 		}, dwell);
 
-		const stopScroll = ScrollUtils.animate(main, performance.now() + delay, duration);
+		const stopScroll = ScrollUtils.animate(
+			main,
+			performance.now() + delay,
+			duration,
+			() => main.querySelector<HTMLElement>("[data-tab]")?.dataset.tab === tabs[index].id
+		);
 
 		return () => {
 			clearTimeout(next);
