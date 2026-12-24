@@ -11,8 +11,9 @@ interface IRouteExports {
 	isArrived: boolean;
 }
 
-export const useRoute = (autoRun: boolean): IRouteExports => {
+export const useRoute = (autoRun: boolean, isRevealed: boolean): IRouteExports => {
 	const [isSingleRun] = useState<boolean>(autoRun);
+	const startedAt = useRef<number | undefined>(undefined);
 	const pathRef = useRef<SVGPathElement>(null);
 	const solidRef = useRef<SVGPathElement>(null);
 	const carRef = useRef<SVGGElement>(null);
@@ -27,8 +28,10 @@ export const useRoute = (autoRun: boolean): IRouteExports => {
 		const car = carRef.current;
 		if (!path || !solid || !car) return;
 
+		if (isRevealed && startedAt.current === undefined) startedAt.current = time;
+		const routeTime: number = startedAt.current === undefined ? 0 : time - startedAt.current;
 		const cycle: number = ROUTE_DRIVE_TIME + ROUTE_PAUSE_TIME;
-		const elapsed: number = isReduced ? ROUTE_DRIVE_TIME : isSingleRun ? Math.min(time, ROUTE_DRIVE_TIME) : time % cycle;
+		const elapsed: number = isReduced ? ROUTE_DRIVE_TIME : isSingleRun ? Math.min(routeTime, ROUTE_DRIVE_TIME) : routeTime % cycle;
 		const raw: number = Math.min(1, elapsed / ROUTE_DRIVE_TIME);
 		const progress: number = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
 		const total: number = path.getTotalLength();

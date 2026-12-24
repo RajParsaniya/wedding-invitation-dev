@@ -80,6 +80,7 @@ export const App = (): React.JSX.Element => {
 										mode={mode}
 										now={now}
 										countdown={countdown}
+										tour={tour}
 										isAutoRun={isAutoRun}
 										isVenueAutoRun={isVenueAutoRun}
 										onScheduleComplete={onScheduleComplete}

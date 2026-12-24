@@ -1,10 +1,10 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MAP_ATTRIBUTION_TEXT, ROUTE_ARRIVED_TEXT, ROUTE_GPS_TEXT, ROUTE_PETAL_COUNT, ROUTE_TOWARDS_TEXT } from "../constants";
 import { useRoute } from "../hooks";
-import { pop } from "../theme";
 import type { MapLayout, Route, WeddingEvent } from "../type";
 import { LayoutUtils, StringUtils } from "../utils";
+import { CardEntrance } from ".";
 
 interface IRouteMapProps {
 	route: Route;
@@ -33,8 +33,9 @@ const Pill = (props: { x: number; y: number; text: string; mapWidth: number }): 
 };
 
 export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
-	const { pathRef, solidRef, carRef, petalRefs, percent, isArrived } = useRoute(props.autoRun);
+	const [isRevealed, setIsRevealed] = useState<boolean>(false);
 	const isReduced: boolean | null = useReducedMotion();
+	const { pathRef, solidRef, carRef, petalRefs, percent, isArrived } = useRoute(props.autoRun, isRevealed);
 	const { home, party } = props.route;
 	const { layout, autoRun, onAutoComplete } = props;
 	const buildings = useMemo(() => LayoutUtils.buildings(layout), [layout]);
@@ -44,7 +45,7 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 	}, [isArrived, autoRun, onAutoComplete]);
 
 	return (
-		<motion.div className="routemap" variants={pop}>
+		<CardEntrance className="routemap" onRevealComplete={() => setIsRevealed(true)}>
 			<div className="rm-nav">
 				<span className="rm-arrow">{isArrived ? "✔" : "↱"}</span>
 				<div>
@@ -209,6 +210,6 @@ export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 					</span>
 				</div>
 			)}
-		</motion.div>
+		</CardEntrance>
 	);
 };

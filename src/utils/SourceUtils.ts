@@ -46,9 +46,42 @@ export class SourceUtils {
 						.join("\n")
 				);
 			case ETab.FAMILY:
-				return `# family.md\n\n## ${FAMILY_HEADING}\n${SourceUtils.pairs(family)}\n\n## ${MOSAL_HEADING}\n${mosal.map((value) => "- " + value).join("\n")}\n\n## ${DARSHANA_HEADING}\n${SourceUtils.pairs(darshana)}`;
+				return [
+					"type FamilyPair = {",
+					"  first: string;",
+					"  second: string;",
+					"};",
+					"",
+					`// ${FAMILY_HEADING}`,
+					"export const family: FamilyPair[] = [",
+					SourceUtils.pairs(family),
+					"];",
+					"",
+					`// ${MOSAL_HEADING}`,
+					"export const mosal: string[] = [",
+					...mosal.map((value) => `  ${JsonUtils.toString(value)},`),
+					"];",
+					"",
+					`// ${DARSHANA_HEADING}`,
+					"export const darshana: FamilyPair[] = [",
+					SourceUtils.pairs(darshana),
+					"];",
+				].join("\n");
 			default:
-				return `# blessings.md\n\n## ${POEM_HEADING}\n${poem.join("\n")}\n\n${names}\n\n## ${KSHAMA_HEADING}\n${kshama}`;
+				return [
+					"#!/usr/bin/env bash",
+					"set -e",
+					"",
+					SourceUtils.shellPrint(POEM_HEADING),
+					...poem.map(SourceUtils.shellPrint),
+					"",
+					SourceUtils.shellPrint(names),
+					"",
+					SourceUtils.shellPrint(KSHAMA_HEADING),
+					SourceUtils.shellPrint(kshama),
+					"",
+					"exit 0",
+				].join("\n");
 		}
 	}
 
@@ -62,6 +95,8 @@ export class SourceUtils {
 				} else if (kind === ESourceKind.YAML) {
 					html = html.replace(/^(\s*)([\w-]+):/, '$1<i class="k">$2</i>:');
 					if (/^\s*#/.test(line)) html = `<i class="c">${html}</i>`;
+				} else if (kind === ESourceKind.TYPESCRIPT || kind === ESourceKind.SHELL) {
+					html = SourceUtils.highlightCode(line, kind);
 				} else if (/^#/.test(line)) {
 					html = `<i class="h">${html}</i>`;
 				} else if (/^&gt; /.test(html)) {
@@ -75,7 +110,30 @@ export class SourceUtils {
 	}
 
 	private static pairs(values: FamilyPairs): string {
-		return values.map((pair) => `- ${pair.first}\n  ${pair.second}`).join("\n");
+		return values.map((pair) => `  { first: ${JsonUtils.toString(pair.first)}, second: ${JsonUtils.toString(pair.second)} },`).join("\n");
+	}
+
+	private static shellPrint(value: string): string {
+		return `printf '%s\\n' '${value.replace(/'/g, "'\\''")}'`;
+	}
+
+	private static highlightCode(line: string, kind: ESourceKind): string {
+		if (/^\s*(?:\/\/|#)/.test(line)) return `<i class="c">${SourceUtils.escape(line)}</i>`;
+
+		const isShell: boolean = kind === ESourceKind.SHELL;
+		const keywords: RegExp = isShell ? /^(?:printf|set|exit)$/ : /^(?:type|export|const|string)$/;
+		const tokens: RegExp = isShell
+			? /('(?:[^']*)'|"(?:[^"\\]|\\.)*"|\b(?:printf|set|exit)\b|\b\d+\b)/g
+			: /("(?:[^"\\]|\\.)*"|\b(?:type|export|const|string)\b|\b\w+(?=\s*:))/g;
+		return line
+			.split(tokens)
+			.map((token, index) => {
+				const escaped: string = SourceUtils.escape(token);
+				if (index % 2 === 0) return escaped;
+				const className: string = /^["']/.test(token) ? "s" : keywords.test(token) ? "kw" : /^\d+$/.test(token) ? "n" : "k";
+				return `<i class="${className}">${escaped}</i>`;
+			})
+			.join("");
 	}
 
 	private static escape(text: string): string {

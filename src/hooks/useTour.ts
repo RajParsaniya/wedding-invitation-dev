@@ -42,9 +42,18 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 			const stop = setTimeout(() => setTour(ETour.STOPPED), 0);
 			return () => clearTimeout(stop);
 		}
-		const next = setTimeout(() => goTo(index + 1), dwell);
+		const isLast: boolean = index === tabs.length - 1;
+		const delay: number = TOUR_SCROLL_DELAY;
+		const duration: number = dwell - delay - (TOUR_SCROLL_TAIL - TOUR_SCROLL_DELAY);
+		const next = setTimeout(() => {
+			if (isLast) {
+				setTour(ETour.STOPPED);
+			} else {
+				goTo(index + 1);
+			}
+		}, dwell);
 
-		const stopScroll = ScrollUtils.animate(main, performance.now() + TOUR_SCROLL_DELAY, dwell - TOUR_SCROLL_TAIL);
+		const stopScroll = ScrollUtils.animate(main, performance.now() + delay, duration);
 
 		return () => {
 			clearTimeout(next);

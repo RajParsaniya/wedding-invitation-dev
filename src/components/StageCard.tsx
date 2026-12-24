@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import { EStageStatus } from "../enums";
-import { fromLeft, SPRING } from "../theme";
+import { CARD_HOVER, CARD_TAP, fromLeft, SPRING } from "../theme";
 import type { WeddingEvent } from "../type";
-import { StageLog } from ".";
+import { ExpandIcon, StageLog } from ".";
 
 interface IStageCardProps {
 	event: WeddingEvent;
@@ -37,8 +37,8 @@ export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 				role="button"
 				tabIndex={0}
 				aria-expanded={props.isOpen}
-				whileHover={{ y: -2 }}
-				whileTap={{ scale: 0.985 }}
+				whileHover={CARD_HOVER}
+				whileTap={CARD_TAP}
 				onClick={props.onClick}
 				onKeyDown={(event) => {
 					if (event.key === "Enter" || event.key === " ") {
@@ -65,9 +65,7 @@ export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 						{icon} {props.status}
 					</motion.span>
 					<span className="eta">{props.eta}</span>
-					<motion.span className="ch" animate={{ rotate: props.isOpen ? 180 : 0 }}>
-						▾
-					</motion.span>
+					<ExpandIcon isOpen={props.isOpen} />
 				</div>
 				<StageLog event={props.event} stageNumber={props.index + 1} status={props.status} isOpen={props.isOpen} />
 			</motion.div>

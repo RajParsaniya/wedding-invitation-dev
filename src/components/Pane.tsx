@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { NEXT_BUTTON } from "../constants";
-import { ESlide, ETab, EViewMode } from "../enums";
+import { ESlide, ETab, ETour, EViewMode } from "../enums";
 import { couple, darshana, events, family, invitation, kshama, mapLayout, mosal, names, poem, route, venues } from "../static";
 import { item, pane, stagger } from "../theme";
 import type { Countdown, Tab } from "../type";
@@ -14,6 +14,7 @@ interface IPaneProps {
 	mode: EViewMode;
 	now: number;
 	countdown: Countdown;
+	tour: ETour;
 	isAutoRun: boolean;
 	isVenueAutoRun: boolean;
 	onScheduleComplete: () => void;
@@ -36,7 +37,7 @@ export const Pane = (props: IPaneProps): React.JSX.Element => {
 					<Venues venues={venues} events={events} route={route} layout={mapLayout} autoRun={props.isVenueAutoRun} onAutoComplete={props.onVenueComplete} />
 				);
 			case ETab.FAMILY:
-				return <Family family={family} mosal={mosal} darshana={darshana} />;
+				return <Family family={family} mosal={mosal} darshana={darshana} autoRun={props.tour === ETour.RUNNING} />;
 			default:
 				return <Blessings poem={poem} names={names} kshama={kshama} />;
 		}
