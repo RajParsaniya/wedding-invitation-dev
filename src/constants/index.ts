@@ -46,12 +46,18 @@ export const BADGE_PERCENT: string = "100%";
 export const BADGE_DEPLOY: string = "deploy";
 export const BADGE_DATE: string = "21-02-2027";
 
-export const INVITATION_HEADING: string = "# invitation.md";
 export const FAMILY_HEADING: string = "લી. સ્નેહાધીન";
 export const MOSAL_HEADING: string = "મોસાળ પક્ષ";
 export const DARSHANA_HEADING: string = "દર્શનાભિલાષી";
 export const POEM_HEADING: string = "મીઠો આવકાર";
 export const KSHAMA_HEADING: string = "ક્ષમા યાચના";
+export const FAMILY_HIGHLIGHT_START: number = 250;
+export const FAMILY_HIGHLIGHT_STEP: number = 2500;
+export const BLESSINGS_YES: string = "જરૂર આવીશું";
+export const BLESSINGS_NO: string = "નહીં આવીએ";
+export const BLESSINGS_THANKS: string = "હૃદયપૂર્વક આભાર";
+export const BLESSINGS_THANKS_MESSAGE: string = "અમારા જીવનના આ શુભ અવસરે આપનો સ્નેહ, શુભેચ્છાઓ અને આશીર્વાદ અમારા માટે અમૂલ્ય છે.";
+
 export const SOURCE_WEDDING_DATE: string = "૨૧-૦૨-૨૦૨૭";
 
 export const WEDDING_TIMESTAMP: string = "2027-02-21T11:15:00+05:30";
@@ -65,7 +71,7 @@ export const TOUR_PIPELINE_STEP: number = 1400;
 export const TOUR_PIPELINE_TAIL: number = 1900;
 export const TOUR_SCROLL_DELAY: number = 1300;
 export const TOUR_SCROLL_TAIL: number = 2300;
-export const TOUR_DWELL: Array<number> = [6500, 12000, 0, 7000, 13000, 0];
+export const TOUR_DWELL: Array<number> = [6500, 12000, 0, 6000, 10500, 9500];
 
 export const STAGE_DEMO_STEP: number = 750;
 export const FIREWORKS_COOLDOWN: number = 500;

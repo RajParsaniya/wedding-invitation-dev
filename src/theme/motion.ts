@@ -10,10 +10,16 @@ export const stagger: Variants = {
 	show: { transition: { staggerChildren: 0.06, delayChildren: 0.25 } },
 };
 
+const CARD_STAGGER = 0.14;
+const CARD_DELAY = 0.1;
+
 export const slowStagger: Variants = {
 	hidden: {},
-	show: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } },
+	show: { transition: { staggerChildren: CARD_STAGGER, delayChildren: CARD_DELAY } },
 };
+
+export const CARD_HOVER = { y: -2 };
+export const CARD_TAP = { scale: 0.985 };
 
 export const item: Variants = {
 	hidden: { opacity: 0, y: 18 },

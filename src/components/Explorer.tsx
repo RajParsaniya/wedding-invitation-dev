@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { EXPLORER_BRANCH, EXPLORER_ROOT, EXPLORER_TITLE } from "../constants";
 import { left, SOFT_SPRING } from "../theme";
 import type { Tabs } from "../type";
+import { FileIcon } from ".";
 
 interface IExplorerProps {
 	tabs: Tabs;
@@ -24,7 +25,7 @@ export const Explorer = (props: IExplorerProps): React.JSX.Element => {
 					onClick={() => props.onClickTab(index)}
 				>
 					{index === props.index && <motion.i layoutId="explorer-active" className="ex-bar" transition={SOFT_SPRING} />}
-					<i className={`ic ic${index}`} />
+					<FileIcon kind={tab.kind} />
 					{tab.id}
 				</motion.button>
 			))}

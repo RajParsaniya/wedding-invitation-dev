@@ -21,6 +21,6 @@ export class GuestUtils {
 	}
 
 	public static apply(text: string, guest?: string): string {
-		return guest ? text.replace(/\.{3,}$/, guest) : text;
+		return text.replace(/,\s*\.{3,}$/, guest ? `, ${guest}` : "");
 	}
 }

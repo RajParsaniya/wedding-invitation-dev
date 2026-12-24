@@ -1,5 +1,5 @@
-import { DARSHANA_HEADING, FAMILY_HEADING, INVITATION_HEADING, KSHAMA_HEADING, MOSAL_HEADING, POEM_HEADING, SOURCE_WEDDING_DATE } from "../constants";
-import { allTabs, EInvitationLine, ESourceKind, ETab, EVenue } from "../enums";
+import { KSHAMA_HEADING, POEM_HEADING, SOURCE_WEDDING_DATE } from "../constants";
+import { allTabs, ESourceKind, ETab, EVenue } from "../enums";
 import { couple, darshana, events, family, invitation, kshama, mosal, names, poem, venues } from "../static";
 import type { FamilyPairs } from "../type";
 import { GuestUtils } from "./GuestUtils";
@@ -23,10 +23,11 @@ export class SourceUtils {
 					"status: ready to deploy",
 				].join("\n");
 			case ETab.INVITATION:
-				return (
-					`${INVITATION_HEADING}\n\n` +
-					invitation.map((line) => (line.type === EInvitationLine.NAME ? "## " : "") + GuestUtils.apply(line.text, guest)).join("\n\n")
-				);
+				return [
+					"export const invitation = [",
+					...invitation.map((line) => `  { type: ${JsonUtils.toString(line.type)}, text: ${JsonUtils.toString(GuestUtils.apply(line.text, guest))} },`),
+					"];",
+				].join("\n");
 			case ETab.SCHEDULE:
 				return JsonUtils.toString(
 					{
@@ -37,7 +38,6 @@ export class SourceUtils {
 				);
 			case ETab.VENUES:
 				return (
-					"# venues.yaml\n" +
 					venues
 						.map(
 							(venue) =>
@@ -46,9 +46,39 @@ export class SourceUtils {
 						.join("\n")
 				);
 			case ETab.FAMILY:
-				return `# family.md\n\n## ${FAMILY_HEADING}\n${SourceUtils.pairs(family)}\n\n## ${MOSAL_HEADING}\n${mosal.map((value) => "- " + value).join("\n")}\n\n## ${DARSHANA_HEADING}\n${SourceUtils.pairs(darshana)}`;
+				return [
+					"type FamilyPair = {",
+					"  first: string;",
+					"  second: string;",
+					"};",
+					"",
+					"export const family: FamilyPair[] = [",
+					SourceUtils.pairs(family),
+					"];",
+					"",
+					"export const familySide: string[] = [",
+					...mosal.map((value) => `  ${JsonUtils.toString(value)},`),
+					"];",
+					"",
+					"export const wellWisher: FamilyPair[] = [",
+					SourceUtils.pairs(darshana),
+					"];",
+				].join("\n");
 			default:
-				return `# blessings.md\n\n## ${POEM_HEADING}\n${poem.join("\n")}\n\n${names}\n\n## ${KSHAMA_HEADING}\n${kshama}`;
+				return [
+					"#!/usr/bin/env bash",
+					"set -e",
+					"",
+					SourceUtils.shellPrint(POEM_HEADING),
+					...poem.map(SourceUtils.shellPrint),
+					"",
+					SourceUtils.shellPrint(names),
+					"",
+					SourceUtils.shellPrint(KSHAMA_HEADING),
+					SourceUtils.shellPrint(kshama),
+					"",
+					"exit 0",
+				].join("\n");
 		}
 	}
 
@@ -62,6 +92,8 @@ export class SourceUtils {
 				} else if (kind === ESourceKind.YAML) {
 					html = html.replace(/^(\s*)([\w-]+):/, '$1<i class="k">$2</i>:');
 					if (/^\s*#/.test(line)) html = `<i class="c">${html}</i>`;
+				} else if (kind === ESourceKind.JAVASCRIPT || kind === ESourceKind.TYPESCRIPT || kind === ESourceKind.SHELL) {
+					html = SourceUtils.highlightCode(line, kind);
 				} else if (/^#/.test(line)) {
 					html = `<i class="h">${html}</i>`;
 				} else if (/^&gt; /.test(html)) {
@@ -75,7 +107,30 @@ export class SourceUtils {
 	}
 
 	private static pairs(values: FamilyPairs): string {
-		return values.map((pair) => `- ${pair.first}\n  ${pair.second}`).join("\n");
+		return values.map((pair) => `  { first: ${JsonUtils.toString(pair.first)}, second: ${JsonUtils.toString(pair.second)} },`).join("\n");
+	}
+
+	private static shellPrint(value: string): string {
+		return `printf '${value.replace(/\\/g, "\\\\").replace(/%/g, "%%").replace(/'/g, "'\\''")}'`;
+	}
+
+	private static highlightCode(line: string, kind: ESourceKind): string {
+		if (/^\s*(?:\/\/|#)/.test(line)) return `<i class="c">${SourceUtils.escape(line)}</i>`;
+
+		const isShell: boolean = kind === ESourceKind.SHELL;
+		const keywords: RegExp = isShell ? /^(?:printf|set|exit)$/ : /^(?:type|export|const|string)$/;
+		const tokens: RegExp = isShell
+			? /('(?:[^']*)'|"(?:[^"\\]|\\.)*"|\b(?:printf|set|exit)\b|\b\d+\b)/g
+			: /("(?:[^"\\]|\\.)*"|\b(?:type|export|const|string)\b|\b\w+(?=\s*:))/g;
+		return line
+			.split(tokens)
+			.map((token, index) => {
+				const escaped: string = SourceUtils.escape(token);
+				if (index % 2 === 0) return escaped;
+				const className: string = /^["']/.test(token) ? "s" : keywords.test(token) ? "kw" : /^\d+$/.test(token) ? "n" : "k";
+				return `<i class="${className}">${escaped}</i>`;
+			})
+			.join("");
 	}
 
 	private static escape(text: string): string {

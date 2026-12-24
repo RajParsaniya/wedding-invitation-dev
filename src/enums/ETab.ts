@@ -1,10 +1,10 @@
 export enum ETab {
 	README = "README.md",
-	INVITATION = "invitation.md",
+	INVITATION = "invitation.js",
 	SCHEDULE = "schedule.json",
 	VENUES = "venues.yaml",
-	FAMILY = "family.md",
-	BLESSINGS = "blessings.md",
+	FAMILY = "family.ts",
+	BLESSINGS = "blessings.sh",
 }
 
 export const allTabs = (): Array<ETab> => {
