@@ -68,10 +68,10 @@ export const TALL_SCREEN_HEIGHT: number = 1200;
 export const TOUR_START_DELAY: number = 1400;
 export const TOUR_PIPELINE_DELAY: number = 1600;
 export const TOUR_PIPELINE_STEP: number = 1400;
-export const TOUR_PIPELINE_TAIL: number = 1900;
+export const TOUR_PIPELINE_TAIL: number = 1000;
 export const TOUR_SCROLL_DELAY: number = 1300;
 export const TOUR_SCROLL_TAIL: number = 2300;
-export const TOUR_DWELL: Array<number> = [6500, 12000, 0, 6000, 10500, 9500];
+export const TOUR_DWELL: Array<number> = [6500, 8000, 0, 6000, 8000, 4000];
 
 export const STAGE_DEMO_STEP: number = 750;
 export const FIREWORKS_COOLDOWN: number = 500;

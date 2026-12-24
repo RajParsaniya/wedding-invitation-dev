@@ -43,7 +43,7 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 			return () => clearTimeout(stop);
 		}
 		const isLast: boolean = index === tabs.length - 1;
-		const delay: number = TOUR_SCROLL_DELAY;
+		const delay: number = isVenueAutoRun ? 0 : TOUR_SCROLL_DELAY;
 		const duration: number = dwell - delay - (TOUR_SCROLL_TAIL - TOUR_SCROLL_DELAY);
 		const next = setTimeout(() => {
 			if (isLast) {
