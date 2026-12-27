@@ -226,6 +226,10 @@ main {
 	min-height: 0;
 }
 
+main[data-auto-tour="true"] {
+	overflow-anchor: none;
+}
+
 .pane {
 	padding: 1.125rem 1rem 1.625rem;
 }
@@ -642,8 +646,22 @@ main {
 .blessings {
 	width: min(100%, 45rem);
 	margin-inline: auto;
-	padding: 0.65rem 0.2rem;
+	padding: 0.375rem 0.2rem 0.65rem;
 	overflow-wrap: anywhere;
+}
+
+.pv .blessings-tahuko > .blessings-heading {
+	margin-top: 0;
+}
+
+@media (max-width: 639px) {
+	.pane:has(.blessings) {
+		transform-origin: top center;
+	}
+
+	.pv .blessings-tahuko > .blessings-heading {
+		line-height: 1.35;
+	}
 }
 
 .pv .blessings-heading {
@@ -915,6 +933,7 @@ main {
 #tb {
 	position: relative;
 	display: flex;
+	flex-shrink: 0;
 	align-items: center;
 	padding: 0.1875rem 0.75rem;
 	font:

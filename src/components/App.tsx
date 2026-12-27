@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { MUSIC_SOURCE } from "../constants";
+import { ETab, ETour } from "../enums";
 import { useApp, useMusic } from "../hooks";
 import { tabs } from "../static";
 import { fade, windowShell } from "../theme";
@@ -68,9 +69,9 @@ export const App = (): React.JSX.Element => {
 						<div className="editor">
 							<TabBar tabs={tabs} index={index} tabsRef={tabsRef} onClickTab={onClickTab} />
 							<ToolBar mode={mode} onClickMode={onClickMode} />
-							<TourBar tour={tour} />
-							<ScrollProgress mainRef={mainRef} />
-							<motion.main ref={mainRef} variants={fade}>
+							<TourBar tour={tour} isLastTab={tab.id === ETab.BLESSINGS} />
+							<ScrollProgress key={tab.id} mainRef={mainRef} tab={tab.id} isHidden={tour === ETour.COMPLETED} />
+							<motion.main ref={mainRef} variants={fade} data-auto-tour={tour === ETour.RUNNING || undefined}>
 								<AnimatePresence mode="wait" custom={slide}>
 									<Pane
 										key={index}

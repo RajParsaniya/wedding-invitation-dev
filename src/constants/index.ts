@@ -68,7 +68,6 @@ export const TOUR_PIPELINE_DELAY: number = 1600;
 export const TOUR_PIPELINE_STEP: number = 1400;
 export const TOUR_PIPELINE_TAIL: number = 1000;
 export const TOUR_SCROLL_DELAY: number = 1300;
-export const TOUR_BLESSINGS_SCROLL_DELAY: number = 300;
 export const TOUR_SCROLL_TAIL: number = 2300;
 export const TOUR_DWELL: Array<number> = [6500, 8000, 0, 6000, 9000, 3000];
 

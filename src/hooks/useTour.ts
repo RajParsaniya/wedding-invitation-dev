@@ -1,5 +1,5 @@
 import { type RefObject, useCallback, useEffect, useState } from "react";
-import { TOUR_BLESSINGS_SCROLL_DELAY, TOUR_DWELL, TOUR_SCROLL_DELAY, TOUR_SCROLL_TAIL, TOUR_START_DELAY } from "../constants";
+import { TOUR_DWELL, TOUR_SCROLL_DELAY, TOUR_SCROLL_TAIL, TOUR_START_DELAY } from "../constants";
 import { ETab, ETour } from "../enums";
 import { tabs } from "../static";
 import { ScrollUtils } from "../utils";
@@ -43,22 +43,21 @@ export const useTour = (isBooted: boolean, index: number, mainRef: RefObject<HTM
 			return () => clearTimeout(stop);
 		}
 		const isLast: boolean = index === tabs.length - 1;
-		const delay: number = isVenueAutoRun ? 0 : isLast ? TOUR_BLESSINGS_SCROLL_DELAY : TOUR_SCROLL_DELAY;
-		const duration: number = dwell - delay - (TOUR_SCROLL_TAIL - TOUR_SCROLL_DELAY);
-		const next = setTimeout(() => {
-			if (isLast) {
-				setTour(ETour.STOPPED);
-			} else {
-				goTo(index + 1);
-			}
-		}, dwell);
+		const canScroll = (): boolean => {
+			const pane = main.querySelector<HTMLElement>("[data-tab]");
+			if (pane?.dataset.tab !== tabs[index].id) return false;
+			return !isLast || (pane.dataset.entered === "true" && !main.parentElement?.querySelector("#tb"));
+		};
 
-		const stopScroll = ScrollUtils.animate(
-			main,
-			performance.now() + delay,
-			duration,
-			() => main.querySelector<HTMLElement>("[data-tab]")?.dataset.tab === tabs[index].id
-		);
+		if (isLast) {
+			return ScrollUtils.animate(main, performance.now(), dwell, canScroll, () => setTour(ETour.COMPLETED));
+		}
+
+		const delay: number = isVenueAutoRun ? 0 : TOUR_SCROLL_DELAY;
+		const tail: number = TOUR_SCROLL_TAIL - TOUR_SCROLL_DELAY;
+		const duration: number = dwell - delay - tail;
+		const stopScroll = ScrollUtils.animate(main, performance.now() + delay, duration, canScroll);
+		const next = setTimeout(() => goTo(index + 1), dwell);
 
 		return () => {
 			clearTimeout(next);

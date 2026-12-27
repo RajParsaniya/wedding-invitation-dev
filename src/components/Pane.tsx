@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { NEXT_BUTTON } from "../constants";
 import { ESlide, ETab, EViewMode } from "../enums";
 import { couple, darshana, events, family, invitation, kshama, mapLayout, mosal, names, poem, route, venues } from "../static";
@@ -25,6 +25,7 @@ interface IPaneProps {
 
 export const Pane = (props: IPaneProps): React.JSX.Element => {
 	const paneRef = useRef<HTMLElement>(null);
+	const [isEntered, setIsEntered] = useState<boolean>(false);
 
 	useLayoutEffect(() => {
 		const main = paneRef.current?.closest("main");
@@ -51,7 +52,20 @@ export const Pane = (props: IPaneProps): React.JSX.Element => {
 	};
 
 	return (
-		<motion.section ref={paneRef} className="pane" data-tab={props.tab.id} custom={props.slide} variants={pane} initial="enter" animate="center" exit="exit">
+		<motion.section
+			ref={paneRef}
+			className="pane"
+			data-tab={props.tab.id}
+			data-entered={isEntered || undefined}
+			custom={props.slide}
+			variants={pane}
+			initial="enter"
+			animate="center"
+			exit="exit"
+			onAnimationComplete={(definition) => {
+				if (props.tab.id === ETab.BLESSINGS && definition === "center") setIsEntered(true);
+			}}
+		>
 			<AnimatePresence mode="wait">
 				{props.mode === EViewMode.SOURCE ? (
 					<SourceView key="source" tab={props.tab.id} kind={props.tab.kind} guest={props.guest} />

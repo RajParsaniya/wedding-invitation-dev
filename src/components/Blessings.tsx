@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { BLESSINGS_THANKS, BLESSINGS_THANKS_MESSAGE, KSHAMA_HEADING, POEM_HEADING } from "../constants";
-import { item, stagger } from "../theme";
+import { fade, item, stagger } from "../theme";
 import { BlessingsChoice } from "./BlessingsChoice";
 
 interface IBlessingsProps {
@@ -27,7 +27,7 @@ export const Blessings = (props: IBlessingsProps): React.JSX.Element => {
 	return (
 		<div className="blessings">
 			<section className="blessings-tahuko" aria-labelledby={tahukoId}>
-				<motion.h2 id={tahukoId} className="blessings-heading" variants={item}>
+				<motion.h2 id={tahukoId} className="blessings-heading" variants={fade}>
 					{POEM_HEADING}
 				</motion.h2>
 				{props.poem.map((line) => (
