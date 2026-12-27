@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { NEXT_BUTTON } from "../constants";
 import { ESlide, ETab, EViewMode } from "../enums";
 import { couple, darshana, events, family, invitation, kshama, mapLayout, mosal, names, poem, route, venues } from "../static";
@@ -10,6 +10,7 @@ import { Blessings, Family, Invitation, Readme, Schedule, SourceView, Venues } f
 
 interface IPaneProps {
 	tab: Tab;
+	tourRun: number;
 	next?: Tab;
 	slide: ESlide;
 	mode: EViewMode;
@@ -25,6 +26,7 @@ interface IPaneProps {
 
 export const Pane = (props: IPaneProps): React.JSX.Element => {
 	const paneRef = useRef<HTMLElement>(null);
+	const [isEntered, setIsEntered] = useState<boolean>(false);
 
 	useLayoutEffect(() => {
 		const main = paneRef.current?.closest("main");
@@ -38,10 +40,10 @@ export const Pane = (props: IPaneProps): React.JSX.Element => {
 			case ETab.INVITATION:
 				return <Invitation lines={invitation} guest={props.guest} />;
 			case ETab.SCHEDULE:
-				return <Schedule events={events} now={props.now} autoRun={props.isAutoRun} onAutoComplete={props.onScheduleComplete} />;
+				return <Schedule events={events} now={props.now} tourRun={props.tourRun} autoRun={props.isAutoRun} onAutoComplete={props.onScheduleComplete} />;
 			case ETab.VENUES:
 				return (
-					<Venues venues={venues} events={events} route={route} layout={mapLayout} autoRun={props.isVenueAutoRun} onAutoComplete={props.onVenueComplete} />
+					<Venues venues={venues} events={events} route={route} layout={mapLayout} tourRun={props.tourRun} autoRun={props.isVenueAutoRun} onAutoComplete={props.onVenueComplete} />
 				);
 			case ETab.FAMILY:
 				return <Family family={family} mosal={mosal} darshana={darshana} />;
@@ -51,7 +53,21 @@ export const Pane = (props: IPaneProps): React.JSX.Element => {
 	};
 
 	return (
-		<motion.section ref={paneRef} className="pane" data-tab={props.tab.id} custom={props.slide} variants={pane} initial="enter" animate="center" exit="exit">
+		<motion.section
+			ref={paneRef}
+			className="pane"
+			data-tab={props.tab.id}
+			data-tour-run={props.tourRun}
+			data-entered={isEntered || undefined}
+			custom={props.slide}
+			variants={pane}
+			initial="enter"
+			animate="center"
+			exit="exit"
+			onAnimationComplete={(definition) => {
+				if (props.tab.id === ETab.BLESSINGS && definition === "center") setIsEntered(true);
+			}}
+		>
 			<AnimatePresence mode="wait">
 				{props.mode === EViewMode.SOURCE ? (
 					<SourceView key="source" tab={props.tab.id} kind={props.tab.kind} guest={props.guest} />

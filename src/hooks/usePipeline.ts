@@ -26,48 +26,54 @@ interface IPipelineExports {
 	onClickRun: () => void;
 }
 
-export const usePipeline = (now: number, autoRun: boolean): IPipelineExports => {
+export const usePipeline = (now: number, autoRun: boolean, tourRun: number): IPipelineExports => {
 	const [pipeline, setPipeline] = useState<Pipeline | undefined>(undefined);
 	const timer = useRef<number>(0);
-	const isStarted = useRef<boolean>(false);
 
-	useEffect(() => () => clearTimeout(timer.current), []);
+	useEffect(() => () => clearTimeout(timer.current), [tourRun]);
 
-	const runPipeline = useCallback((delay: number): void => {
-		if (pipeline) return;
+	const runPipeline = useCallback((delay: number, run: number, isAutoRun: boolean): void => {
+		clearTimeout(timer.current);
 		const startedAt: number = performance.now();
-		setPipeline({ startedAt, finished: 0, isDone: false });
+		setPipeline({ startedAt, tourRun: run, isAutoRun, finished: 0, isDone: false });
 		const step = (): void => {
 			const finished: number = Math.min(events.length, Math.floor((performance.now() - startedAt) / delay));
 			const isDone: boolean = finished >= events.length;
-			setPipeline({ startedAt, finished, isDone });
+			setPipeline({ startedAt, tourRun: run, isAutoRun, finished, isDone });
 			if (!isDone) timer.current = window.setTimeout(step, Math.max(1, startedAt + (finished + 1) * delay - performance.now()));
 		};
 		timer.current = window.setTimeout(step, delay);
-	}, [pipeline]);
+	}, []);
+
+	const activePipeline: Pipeline | undefined = pipeline?.tourRun === tourRun && (!autoRun || pipeline.isAutoRun) ? pipeline : undefined;
+	const isPaused: boolean = !!activePipeline?.isAutoRun && !autoRun && !activePipeline.isDone;
+
+	useEffect(() => {
+		if (isPaused) clearTimeout(timer.current);
+	}, [isPaused]);
 
 	const onClickRun = useCallback((): void => {
-		if (pipeline?.isDone) {
+		if (activePipeline?.isDone || isPaused) {
 			setPipeline(undefined);
 			return;
 		}
-		runPipeline(STAGE_DEMO_STEP);
-	}, [pipeline, runPipeline]);
+		if (!activePipeline) runPipeline(STAGE_DEMO_STEP, tourRun, false);
+	}, [activePipeline, runPipeline, isPaused, tourRun]);
 
 	useEffect(() => {
-		if (!autoRun || isStarted.current || pipeline) return;
-		const start = window.setTimeout(() => {
-			isStarted.current = true;
-			runPipeline(TOUR_PIPELINE_STEP);
-		}, TOUR_PIPELINE_DELAY);
-		return () => clearTimeout(start);
-	}, [autoRun, pipeline, runPipeline]);
+		if (!autoRun) return;
+		const start = window.setTimeout(() => runPipeline(TOUR_PIPELINE_STEP, tourRun, true), TOUR_PIPELINE_DELAY);
+		return () => {
+			clearTimeout(start);
+			clearTimeout(timer.current);
+		};
+	}, [autoRun, tourRun, runPipeline]);
 
 	const statuses: Array<EStageStatus> = events.map((event, index) => {
-		if (pipeline) {
-			return index < pipeline.finished
+		if (activePipeline) {
+			return index < activePipeline.finished
 				? EStageStatus.PASSED
-				: index === pipeline.finished && !pipeline.isDone
+				: index === activePipeline.finished && !activePipeline.isDone
 					? EStageStatus.RUNNING
 					: EStageStatus.SCHEDULED;
 		}
@@ -76,10 +82,10 @@ export const usePipeline = (now: number, autoRun: boolean): IPipelineExports => 
 	});
 	const passed: number = statuses.filter((status) => status === EStageStatus.PASSED).length;
 	const total: string = String(events.length);
-	const progressText: string = pipeline?.isDone
+	const progressText: string = activePipeline?.isDone
 		? StringUtils.replace(ALL_PASSED_TEXT, total, total)
 		: StringUtils.replace(STAGES_PASSED_TEXT, String(passed), total);
-	const buttonText: string = !pipeline ? RUN_PIPELINE_BUTTON : pipeline.isDone ? RESET_PIPELINE_BUTTON : RUNNING_PIPELINE_BUTTON;
+	const buttonText: string = !activePipeline ? RUN_PIPELINE_BUTTON : activePipeline.isDone || isPaused ? RESET_PIPELINE_BUTTON : RUNNING_PIPELINE_BUTTON;
 
-	return { statuses, passed, startedAt: pipeline?.startedAt, isDemo: pipeline !== undefined, isBusy: pipeline !== undefined && !pipeline.isDone, progressText, buttonText, onClickRun };
+	return { statuses, passed, startedAt: activePipeline?.startedAt, isDemo: activePipeline !== undefined, isBusy: activePipeline !== undefined && !activePipeline.isDone && !isPaused, progressText, buttonText, onClickRun };
 };

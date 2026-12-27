@@ -10,6 +10,7 @@ interface IRouteMapProps {
 	route: Route;
 	layout: MapLayout;
 	autoRun: boolean;
+	tourRun: number;
 	onAutoComplete: () => void;
 	homeTitle: string;
 	partyTitle: string;
@@ -35,7 +36,7 @@ const Pill = (props: { x: number; y: number; text: string; mapWidth: number }): 
 export const RouteMap = (props: IRouteMapProps): React.JSX.Element => {
 	const [isRevealed, setIsRevealed] = useState<boolean>(false);
 	const isReduced: boolean | null = useReducedMotion();
-	const { pathRef, solidRef, carRef, petalRefs, percent, isArrived } = useRoute(props.autoRun, isRevealed);
+	const { pathRef, solidRef, carRef, petalRefs, percent, isArrived } = useRoute(props.autoRun, isRevealed, props.tourRun);
 	const { home, party } = props.route;
 	const { layout, autoRun, onAutoComplete } = props;
 	const buildings = useMemo(() => LayoutUtils.buildings(layout), [layout]);

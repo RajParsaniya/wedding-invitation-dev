@@ -62,6 +62,11 @@ export const top: Variants = {
 	show: { opacity: 1, y: 0, transition: SPRING },
 };
 
+export const tourBar: Variants = {
+	hidden: { height: 0, opacity: 0, borderBottomWidth: 0, transition: { duration: 0.22, ease: "easeInOut" } },
+	show: { height: "auto", opacity: 1, borderBottomWidth: 1, transition: { duration: 0.28, ease: "easeInOut" } },
+};
+
 export const bottom: Variants = {
 	hidden: { opacity: 0, y: 24 },
 	show: { opacity: 1, y: 0, transition: SPRING },

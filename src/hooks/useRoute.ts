@@ -11,25 +11,26 @@ interface IRouteExports {
 	isArrived: boolean;
 }
 
-export const useRoute = (autoRun: boolean, isRevealed: boolean): IRouteExports => {
-	const [isSingleRun] = useState<boolean>(autoRun);
-	const startedAt = useRef<number | undefined>(undefined);
+export const useRoute = (autoRun: boolean, isRevealed: boolean, tourRun: number): IRouteExports => {
+	const run = useRef<{ tourRun?: number; startedAt?: number }>({});
 	const pathRef = useRef<SVGPathElement>(null);
 	const solidRef = useRef<SVGPathElement>(null);
 	const carRef = useRef<SVGGElement>(null);
 	const petalRefs = useRef<Array<SVGTextElement | null>>([]);
-	const [percent, setPercent] = useState<number>(0);
-	const [isArrived, setIsArrived] = useState<boolean>(false);
+	const [progressState, setProgressState] = useState<{ percent: number; isArrived: boolean; tourRun?: number }>({ percent: 0, isArrived: false });
 	const isReduced: boolean | null = useReducedMotion();
 
 	useAnimationFrame((time) => {
+		if (autoRun && run.current.tourRun !== tourRun) run.current = { tourRun };
+		const isSingleRun: boolean = run.current.tourRun !== undefined;
+		if (isSingleRun && !autoRun) return;
 		const path = pathRef.current;
 		const solid = solidRef.current;
 		const car = carRef.current;
 		if (!path || !solid || !car) return;
 
-		if (isRevealed && startedAt.current === undefined) startedAt.current = time;
-		const routeTime: number = startedAt.current === undefined ? 0 : time - startedAt.current;
+		if (isRevealed && run.current.startedAt === undefined) run.current.startedAt = time;
+		const routeTime: number = run.current.startedAt === undefined ? 0 : time - run.current.startedAt;
 		const cycle: number = ROUTE_DRIVE_TIME + ROUTE_PAUSE_TIME;
 		const elapsed: number = isReduced ? ROUTE_DRIVE_TIME : isSingleRun ? Math.min(routeTime, ROUTE_DRIVE_TIME) : routeTime % cycle;
 		const raw: number = Math.min(1, elapsed / ROUTE_DRIVE_TIME);
@@ -51,9 +52,11 @@ export const useRoute = (autoRun: boolean, isRevealed: boolean): IRouteExports =
 		});
 
 		const next: number = Math.round(progress * 100);
-		setPercent((value) => (value === next ? value : next));
-		setIsArrived((value) => (value === raw >= 1 ? value : raw >= 1));
+		const currentRun: number | undefined = run.current.tourRun;
+		const arrived: boolean = raw >= 1;
+		setProgressState((value) => value.percent === next && value.isArrived === arrived && value.tourRun === currentRun ? value : { percent: next, isArrived: arrived, tourRun: currentRun });
 	});
 
-	return { pathRef, solidRef, carRef, petalRefs, percent, isArrived };
+	const isCurrentRun: boolean = !autoRun || progressState.tourRun === tourRun;
+	return { pathRef, solidRef, carRef, petalRefs, percent: isCurrentRun ? progressState.percent : 0, isArrived: isCurrentRun && progressState.isArrived };
 };

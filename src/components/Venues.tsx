@@ -11,6 +11,7 @@ interface IVenuesProps {
 	route: Route;
 	layout: MapLayout;
 	autoRun: boolean;
+	tourRun: number;
 	onAutoComplete: () => void;
 }
 
@@ -23,6 +24,7 @@ export const Venues = (props: IVenuesProps): React.JSX.Element => {
 				route={props.route}
 				layout={props.layout}
 				autoRun={props.autoRun}
+				tourRun={props.tourRun}
 				onAutoComplete={props.onAutoComplete}
 				homeTitle={props.venues[0].title}
 				partyTitle={props.venues[1].title}
