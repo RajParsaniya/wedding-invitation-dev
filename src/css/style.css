@@ -89,7 +89,7 @@ body {
 	display: flex;
 	align-items: center;
 	gap: 0.4375rem;
-	padding: 0.5rem 0.75rem;
+	padding: 0.1875rem 0.75rem;
 	background: var(--tb);
 	border-bottom: 1px solid var(--bd);
 	font-size: 0.75rem;
@@ -97,6 +97,7 @@ body {
 }
 
 .ttl i {
+	flex: none;
 	width: 0.6875rem;
 	height: 0.6875rem;
 	border-radius: 50%;
@@ -112,10 +113,43 @@ body {
 }
 
 .ttl span {
+	flex: 1;
+	min-width: 0;
 	margin-left: 0.5rem;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+
+.tour-toggle {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 1.75rem;
+	height: 1.75rem;
+	margin-left: auto;
+	border: 0;
+	border-radius: 0.25rem;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.tour-toggle svg {
+	width: 1rem;
+	height: 1rem;
+}
+
+.tour-toggle:focus-visible {
+	outline: 2px solid var(--ac);
+	outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.tour-toggle:hover {
+		background: var(--bd);
+	}
 }
 
 .tabs {
@@ -935,13 +969,17 @@ main[data-auto-tour="true"] {
 	display: flex;
 	flex-shrink: 0;
 	align-items: center;
-	padding: 0.1875rem 0.75rem;
+	padding: 0 0.75rem;
 	font:
 		0.7188rem ui-monospace,
 		monospace;
 	color: var(--st);
 	border-bottom: 1px solid var(--bd);
 	overflow: hidden;
+}
+
+#tb span {
+	padding-block: 0.1875rem;
 }
 
 #fx {
@@ -1838,7 +1876,6 @@ html {
 }
 
 @media (max-height: 520px) {
-	.ttl,
 	.term {
 		display: none;
 	}

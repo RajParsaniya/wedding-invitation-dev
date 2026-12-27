@@ -1,6 +1,28 @@
 export class ScrollUtils {
 	private constructor() {}
 
+	public static rewind(main: HTMLElement, duration: number, canScroll: () => boolean, onComplete: () => void): () => void {
+		let frame: number = 0;
+		let startedAt: number | undefined;
+		let from: number = 0;
+		const scroll = (time: number): void => {
+			if (!canScroll()) {
+				frame = requestAnimationFrame(scroll);
+				return;
+			}
+			if (startedAt === undefined) {
+				startedAt = time;
+				from = main.scrollTop;
+			}
+			const progress: number = from <= 1 || duration <= 0 ? 1 : Math.min(1, (time - startedAt) / duration);
+			main.scrollTop = from * (1 - progress * progress * (3 - 2 * progress));
+			if (progress < 1) frame = requestAnimationFrame(scroll);
+			else onComplete();
+		};
+		frame = requestAnimationFrame(scroll);
+		return () => cancelAnimationFrame(frame);
+	}
+
 	public static animate(
 		main: HTMLElement,
 		start: number,

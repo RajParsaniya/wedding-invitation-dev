@@ -21,6 +21,8 @@ export const RUN_PIPELINE_BUTTON: string = "▶ Run pipeline";
 export const RUNNING_PIPELINE_BUTTON: string = "▶ running…";
 export const RESET_PIPELINE_BUTTON: string = "↻ Reset";
 
+export const TOUR_PLAY_BUTTON: string = "Play auto tour";
+export const TOUR_PAUSE_BUTTON: string = "Pause auto tour";
 export const TOUR_TEXT: string = "▶ ઓટો ટૂર ચાલુ છે · કંઈ પણ ટચ કરો તો બંધ થશે";
 export const README_HINT: string = "↓ ફાઇલો ખોલવા ઉપરના ટૅબ્સ દબાવો · </> Source થી કોડ જુઓ";
 export const SCHEDULE_HINT: string = "કાર્ડ દબાવો → logs જુઓ · ▶ દબાવો → pipeline ચલાવો";
@@ -68,6 +70,7 @@ export const TOUR_PIPELINE_DELAY: number = 1600;
 export const TOUR_PIPELINE_STEP: number = 1400;
 export const TOUR_PIPELINE_TAIL: number = 1000;
 export const TOUR_SCROLL_DELAY: number = 1300;
+export const TOUR_REWIND_TIME: number = 650;
 export const TOUR_SCROLL_TAIL: number = 2300;
 export const TOUR_DWELL: Array<number> = [6500, 8000, 0, 6000, 9000, 3000];
 

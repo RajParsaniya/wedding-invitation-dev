@@ -11,12 +11,13 @@ interface IScheduleProps {
 	events: WeddingEvents;
 	now: number;
 	autoRun: boolean;
+	tourRun: number;
 	onAutoComplete: () => void;
 }
 
 export const Schedule = (props: IScheduleProps): React.JSX.Element => {
 	const [open, setOpen] = useState<number | undefined>(undefined);
-	const { statuses, passed, startedAt, isDemo, isBusy, progressText, buttonText, onClickRun } = usePipeline(props.now, props.autoRun);
+	const { statuses, passed, startedAt, isDemo, isBusy, progressText, buttonText, onClickRun } = usePipeline(props.now, props.autoRun, props.tourRun);
 
 	const listRef = useRef<HTMLUListElement>(null);
 	const isReduced: boolean | null = useReducedMotion();

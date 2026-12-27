@@ -18,6 +18,9 @@ interface IAppExports {
 	slide: ESlide;
 	mode: EViewMode;
 	tour: ETour;
+	tourRun: number;
+	isRewinding: boolean;
+	onToggleTour: () => void;
 	isAutoRun: boolean;
 	isVenueAutoRun: boolean;
 	guest?: string;
@@ -37,7 +40,7 @@ export const useApp = (): IAppExports => {
 	const { guest } = useGuest();
 	const { canvasRef, fire } = useFireworks();
 	const { index, tab, slide, mode, mainRef, tabsRef, goTo, onClickTab, onClickNext, onClickMode } = useNavigation(isBooted, fire);
-	const { tour, isAutoRun, isVenueAutoRun, onStop, onScheduleComplete, onVenueComplete } = useTour(isBooted, index, mainRef, goTo);
+	const { tour, tourRun, isRewinding, isAutoRun, isVenueAutoRun, onToggleTour, onStop, onScheduleComplete, onVenueComplete } = useTour(isBooted, index, mainRef, goTo);
 
 	const countdown: Countdown = DateUtils.countdown(DateUtils.toTime(WEDDING_TIMESTAMP) - now);
 
@@ -53,6 +56,11 @@ export const useApp = (): IAppExports => {
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [isBooted, index, goTo, onStop]);
+
+	const onClickTour = (): void => {
+		if (tour !== ETour.RUNNING && mode === EViewMode.SOURCE) onClickMode(EViewMode.PREVIEW);
+		onToggleTour();
+	};
 
 	const onOpen = (): void => {
 		setIsBooted(true);
@@ -71,6 +79,9 @@ export const useApp = (): IAppExports => {
 		slide,
 		mode,
 		tour,
+		tourRun,
+		isRewinding,
+		onToggleTour: onClickTour,
 		isAutoRun,
 		isVenueAutoRun,
 		guest,
@@ -78,8 +89,17 @@ export const useApp = (): IAppExports => {
 		onStop,
 		onScheduleComplete,
 		onVenueComplete,
-		onClickTab,
-		onClickNext,
-		onClickMode,
+		onClickTab: (value) => {
+			onStop();
+			onClickTab(value);
+		},
+		onClickNext: () => {
+			onStop();
+			onClickNext();
+		},
+		onClickMode: (value) => {
+			onStop();
+			onClickMode(value);
+		},
 	};
 };
