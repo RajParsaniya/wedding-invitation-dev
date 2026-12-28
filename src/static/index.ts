@@ -123,7 +123,7 @@ export const bootLines: Array<IBootLine> = [
 	{ text: "$ npm install blessings", className: "w" },
 	{ text: "added 1000+ well-wishers in 3s", className: "d" },
 	{ text: "$ npm run start", className: "w" },
-	{ text: "✔ Compiled successfully.", className: "" },
+	{ text: "✔ Compiled Successfully.", className: "" },
 ];
 
 export const commits: Array<ICommit> = [
