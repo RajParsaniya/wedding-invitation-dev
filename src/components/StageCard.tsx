@@ -16,6 +16,7 @@ interface IStageCardProps {
 export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 	const chip: string = props.status === EStageStatus.PASSED ? "ok" : props.status === EStageStatus.RUNNING ? "r" : "q";
 	const icon: string = props.status === EStageStatus.PASSED ? "✔" : props.status === EStageStatus.RUNNING ? "◉" : "●";
+	const label: string = props.status.charAt(0).toUpperCase() + props.status.slice(1);
 
 	return (
 		<motion.li className="st" variants={fromLeft}>
@@ -62,7 +63,7 @@ export const StageCard = (props: IStageCardProps): React.JSX.Element => {
 						animate={{ scale: 1, opacity: 1 }}
 						transition={SPRING}
 					>
-						{icon} {props.status}
+						{icon} {label}
 					</motion.span>
 					<span className="eta">{props.eta}</span>
 					<ExpandIcon isOpen={props.isOpen} />
