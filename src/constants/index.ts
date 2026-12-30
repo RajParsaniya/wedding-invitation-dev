@@ -1,6 +1,6 @@
 export const WORKSPACE_TITLE: string = "Raj & Ruchita — Wedding Workspace";
 export const BREADCRUMB_TEXT: string = "wedding › main";
-export const FOOTER_TEXT: string = "Designed by Raj Parsaniya";
+export const FOOTER_TEXT: string = "Designed By Raj Parsaniya";
 export const TERMINAL_LABEL: string = "Terminal";
 export const TERMINAL_USER: string = "raj@wedding";
 export const STATUS_TEXT: string = "⎇ main   ✓ build passing   0 errors";

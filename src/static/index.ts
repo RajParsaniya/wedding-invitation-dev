@@ -99,17 +99,15 @@ export const names: string = "વિજ્ઞાશા, હેતલ, કિં�
 export const kshama: string = "સ્નેહી સ્વજન શ્રી, આ ડિજિટલ લગ્ન કંકોત્રીને રૂબરૂ મળ્યા તુલ્ય સમજી અમારા આંગણે આવેલા આ શુભ પ્રસંગમાં અવશ્ય પધારશો જી.";
 
 export const invitation: Array<IInvitationLine> = [
-	{ type: EInvitationLine.GUEST, text: "સ્નેહી સ્વજન શ્રી સહકુટુંબ, ......................................" },
+	{ type: EInvitationLine.GUEST, text: "સ્નેહી સ્વજન શ્રી, ......................................" },
 	{
 		type: EInvitationLine.PARAGRAPH,
 		text: "સહર્ષ ખુશાલી સાથે જણાવવાનું કે, કુળદેવી શ્રી ઉમિયા માતાજીની અમી દ્રષ્ટિ તથા શ્રીનાથજી બાવાની અસીમ કૃપાથી તથા વડીલોના આશીર્વાદ અને સ્નેહીશ્રીઓની શુભેચ્છાના સંગમ થકી અમારે આંગણે આનંદનો અવસર આવ્યો છે.",
 	},
-	{ type: EInvitationLine.VILLAGE, text: "હાલ અમદાવાદ નિવાસી (મૂળ નાનડિયા)" },
-	{ type: EInvitationLine.PARAGRAPH, text: "અ. સૌ. અનસુયાબેન તથા શ્રી મનસુખભાઈ નાથાભાઈ પરસાણીયાના સુપુત્ર" },
+	{ type: EInvitationLine.PARENTS, text: "અ. સૌ. અનસુયાબેન તથા શ્રી મનસુખભાઈ નાથાભાઈ પરસાણીયાના સુપુત્ર" },
 	{ type: EInvitationLine.NAME, text: "ચિ. રાજ" },
 	{ type: EInvitationLine.PARAGRAPH, text: "ના શુભ લગ્ન" },
-	{ type: EInvitationLine.VILLAGE, text: "હાલ અમદાવાદ નિવાસી (મૂળ ડુંગરી)" },
-	{ type: EInvitationLine.PARAGRAPH, text: "અ. સૌ. રમાબેન તથા શ્રી મહેશભાઈ બાબુભાઈ ત્રાંબડિયાની સુપુત્રી" },
+	{ type: EInvitationLine.PARENTS, text: "અ. સૌ. રમાબેન તથા શ્રી મહેશભાઈ બાબુભાઈ ત્રાંબડિયાની સુપુત્રી" },
 	{ type: EInvitationLine.NAME, text: "ચિ. રૂચિતા" },
 	{
 		type: EInvitationLine.PARAGRAPH,
