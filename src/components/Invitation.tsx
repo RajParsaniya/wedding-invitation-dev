@@ -35,9 +35,9 @@ export const Invitation = (props: IInvitationProps): React.JSX.Element => {
 								{line.text}
 							</motion.div>
 						);
-					case EInvitationLine.VILLAGE:
+					case EInvitationLine.PARENTS:
 						return (
-							<motion.p key={index} className="vil" variants={item}>
+							<motion.p key={index} className="parents" variants={item}>
 								{line.text}
 							</motion.p>
 						);

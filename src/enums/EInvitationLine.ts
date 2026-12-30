@@ -1,6 +1,6 @@
 export enum EInvitationLine {
 	GUEST = "guest",
 	PARAGRAPH = "p",
-	VILLAGE = "vil",
+	PARENTS = "parents",
 	NAME = "nm",
 }

@@ -20,7 +20,7 @@ export class SourceUtils {
 						.slice(1)
 						.map((file) => `- [x] ${file}`),
 					"",
-					"status: ready to deploy",
+					"status: Ready to deploy",
 				].join("\n");
 			case ETab.INVITATION:
 				return [
