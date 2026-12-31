@@ -135,11 +135,11 @@ A responsive digital wedding invitation for Raj and Ruchita, presented as an int
 │   │   ├── StringUtils.ts
 │   │   └── index.ts
 │   └── index.tsx
+├── eslint.config.js
 ├── .gitignore
 ├── .prettierrc
 ├── LICENSE
 ├── README.md
-├── eslint.config.js
 ├── index.html
 ├── package-lock.json
 ├── package.json
