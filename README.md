@@ -25,8 +25,8 @@ A responsive digital wedding invitation for Raj and Ruchita, presented as an int
 - TypeScript 6
 - Vite 8
 - Motion 15
-- CSS
 - ESLint 10
+- CSS
 
 ## Folder / Project Structure
 
