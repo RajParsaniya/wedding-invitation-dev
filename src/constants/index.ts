@@ -1,6 +1,7 @@
 export const WORKSPACE_TITLE: string = "Raj & Ruchita — Wedding Workspace";
 export const BREADCRUMB_TEXT: string = "wedding › main";
 export const FOOTER_TEXT: string = "Designed By Raj Parsaniya";
+export const FOOTER_URL: string = "https://rajparsaniya.github.io";
 export const TERMINAL_LABEL: string = "Terminal";
 export const TERMINAL_USER: string = "raj@wedding";
 export const STATUS_TEXT: string = "⎇ main   ✓ build passing   0 errors";
@@ -81,7 +82,6 @@ export const BOOT_LINE_DELAY: number = 200;
 export const TYPEWRITER_STEP: number = 3;
 export const TYPEWRITER_DELAY: number = 12;
 
-export const GITHUB_URL: string = "https://github.com/RajParsaniya";
 export const GOOGLE_DIRECTIONS_URL: string = "https://www.google.com/maps/dir/?api=1&destination={0}";
 export const APPLE_DIRECTIONS_URL: string = "https://maps.apple.com/?daddr={0}&dirflg=d";
 

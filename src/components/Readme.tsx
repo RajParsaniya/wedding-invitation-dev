@@ -8,7 +8,7 @@ import {
 	BADGE_PERCENT,
 	DAYS_LABEL,
 	FOOTER_TEXT,
-	GITHUB_URL,
+	FOOTER_URL,
 	HOURS_LABEL,
 	MINUTES_LABEL,
 	README_HINT,
@@ -95,7 +95,7 @@ export const Readme = (props: IReadmeProps): React.JSX.Element => {
 					{README_HINT}
 				</motion.span>
 			</motion.p>
-			<motion.a className="credit" variants={item} whileHover={{ scale: 1.08, x: 4 }} target="_blank" rel="noopener noreferrer" href={GITHUB_URL}>
+			<motion.a className="credit" variants={item} whileHover={{ scale: 1.08, x: 4 }} target="_blank" rel="noopener noreferrer" href={FOOTER_URL}>
 				{FOOTER_TEXT}
 			</motion.a>
 		</motion.div>
