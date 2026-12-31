@@ -35,26 +35,114 @@ A responsive digital wedding invitation for Raj and Ruchita, presented as an int
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
-├── public/
-│   └── assets/
-│       ├── icon.svg
-│       └── kesariya-flute.mp3
-├── src/
-│   ├── components/
-│   ├── constants/
-│   ├── css/
-│   │   └── style.css
-│   ├── enums/
-│   ├── hooks/
-│   ├── interfaces/
-│   ├── static/
-│   ├── theme/
-│   ├── utils/
-│   └── index.tsx
+├── .gitignore
+├── .prettierrc
+├── LICENSE
+├── README.md
 ├── eslint.config.js
 ├── index.html
 ├── package-lock.json
 ├── package.json
+├── public/
+│   └── assets/
+│       ├── *.mp3
+│       └── *.svg
+├── src/
+│   ├── components/
+│   │   ├── App.tsx
+│   │   ├── Blessings.tsx
+│   │   ├── BlessingsChoice.tsx
+│   │   ├── Boot.tsx
+│   │   ├── CardEntrance.tsx
+│   │   ├── ExpandIcon.tsx
+│   │   ├── Explorer.tsx
+│   │   ├── Family.tsx
+│   │   ├── FamilyList.tsx
+│   │   ├── FileIcon.tsx
+│   │   ├── Fireworks.tsx
+│   │   ├── Invitation.tsx
+│   │   ├── Pane.tsx
+│   │   ├── Petals.tsx
+│   │   ├── Readme.tsx
+│   │   ├── RouteMap.tsx
+│   │   ├── Schedule.tsx
+│   │   ├── ScrollProgress.tsx
+│   │   ├── SourceView.tsx
+│   │   ├── StageCard.tsx
+│   │   ├── StageLog.tsx
+│   │   ├── StatusBar.tsx
+│   │   ├── TabBar.tsx
+│   │   ├── Terminal.tsx
+│   │   ├── TitleBar.tsx
+│   │   ├── ToolBar.tsx
+│   │   ├── TourBar.tsx
+│   │   ├── Venues.tsx
+│   │   └── index.ts
+│   ├── constants/
+│   │   └── index.ts
+│   ├── css/
+│   │   └── style.css
+│   ├── enums/
+│   │   ├── EInvitationLine.ts
+│   │   ├── ESlide.ts
+│   │   ├── ESourceKind.ts
+│   │   ├── EStageStatus.ts
+│   │   ├── ETab.ts
+│   │   ├── ETour.ts
+│   │   ├── EVenue.ts
+│   │   ├── EViewMode.ts
+│   │   └── index.ts
+│   ├── hooks/
+│   │   ├── index.ts
+│   │   ├── useApp.ts
+│   │   ├── useBoot.ts
+│   │   ├── useFireworks.ts
+│   │   ├── useGuest.ts
+│   │   ├── useMusic.ts
+│   │   ├── useNavigation.ts
+│   │   ├── useNow.ts
+│   │   ├── usePipeline.ts
+│   │   ├── useRoute.ts
+│   │   ├── useTour.ts
+│   │   └── useTypewriter.ts
+│   ├── interfaces/
+│   │   ├── IBootLine.ts
+│   │   ├── ICommit.ts
+│   │   ├── ICountdown.ts
+│   │   ├── ICouple.ts
+│   │   ├── IFamilyPair.ts
+│   │   ├── IInvitationLine.ts
+│   │   ├── IMapLabel.ts
+│   │   ├── IMapLayout.ts
+│   │   ├── IMapRect.ts
+│   │   ├── IParticle.ts
+│   │   ├── IPipeline.ts
+│   │   ├── IPoint.ts
+│   │   ├── IRoute.ts
+│   │   ├── ITab.ts
+│   │   ├── IVenue.ts
+│   │   ├── IWeddingEvent.ts
+│   │   └── index.ts
+│   ├── static/
+│   │   └── index.ts
+│   ├── theme/
+│   │   ├── color.ts
+│   │   ├── index.ts
+│   │   └── motion.ts
+│   ├── type/
+│   │   └── index.ts
+│   ├── utils/
+│   │   ├── Base64Utils.ts
+│   │   ├── DateUtils.ts
+│   │   ├── GuestUtils.ts
+│   │   ├── JsonUtils.ts
+│   │   ├── LayoutUtils.ts
+│   │   ├── MapUtils.ts
+│   │   ├── ScrollUtils.ts
+│   │   ├── SourceUtils.ts
+│   │   ├── StringUtils.ts
+│   │   └── index.ts
+│   └── index.tsx
 ├── tsconfig.app.json
 ├── tsconfig.json
 ├── tsconfig.node.json
